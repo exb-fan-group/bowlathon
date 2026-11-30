@@ -63,7 +63,33 @@ npm run dev:api   # API on http://localhost:4000
 npm run dev:web   # app on http://localhost:5173
 ```
 
-Then open http://localhost:5173.
+Then open http://localhost:5173 in your browser.
+
+### Mobile view
+
+In Firefox or a Chromium browser (such as Chrome or Edge), press `F12`, then `Ctrl+Shift+M`. Set one of these sizes:
+
+| Size        | Stands for            |
+| ----------- | --------------------- |
+| 360 × 800   | Typical Android phone |
+| 390 × 844   | iPhone 12 to 15       |
+| 1920 × 1080 | Desktop at 100%       |
+
+You can also pick one of the browser's device profiles. The list varies by browser:
+
+![Device profile menu in the browser's mobile view](docs/images/device-profiles.png)
+
+### On your phone
+
+1. Connect your phone and computer to the same Wi-Fi.
+2. Keep `npm run dev:api` running. In the other terminal, stop `npm run dev:web` with `Ctrl+C`, then run:
+   ```sh
+   npm run dev -w frontend -- --host
+   ```
+   Use this command because `npm run dev:web -- --host` doesn't pass `--host` to Vite.
+3. Vite prints something like `Network: http://192.168.x.x:5173`. Open that URL in Chrome or Firefox on your phone.
+
+If the page doesn't load, check that Windows Firewall allows Node.js on your private network. Use `--host` only on a network you trust, because other devices on it can open the app too.
 
 ## Troubleshooting
 

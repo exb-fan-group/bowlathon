@@ -11,6 +11,19 @@ Setup is in the [README](README.md).
 - `main` takes PRs only, with 1 approval from someone else and CI passing.
 - Run `npm run format` and `npm run lint` before pushing. VS Code formats on save once the recommended extensions are installed.
 
+## Writing CSS for mobile
+
+With Tailwind, write the phone layout first with no prefix, then add prefixes for bigger screens:
+
+```tsx
+// Stacked on phones, side by side from 1024px
+<div className="flex flex-col lg:flex-row">
+```
+
+The breakpoints are `sm` 640px, `md` 768px, `lg` 1024px and `xl` 1280px. Use `lg:` to put the scoreboard and keypad side by side on desktop.
+
+To check your layout, see [Mobile view](README.md#mobile-view) and [On your phone](README.md#on-your-phone).
+
 ## Migrations
 
 Run Prisma commands from `backend/`.
