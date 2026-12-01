@@ -173,7 +173,7 @@ model GameEdit {
   @@map("game_edits")
 }
 
-/// Logins (user set) and guest seats (session and player set). Deleting a row revokes it.
+/// Logins (user set) and seat tokens (session and player set). Deleting a row revokes it.
 model AuthToken {
   tokenHash String   @id @map("token_hash")
   userId    Int?     @map("user_id")

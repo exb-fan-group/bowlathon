@@ -37,6 +37,8 @@ The schema lives in [`backend/prisma/schema.prisma`](../backend/prisma/schema.pr
 
 The model in plain words. A **crew** is a lasting friend group. A **session** is one bowling night, and each player in it has a **seat**. Each seat bowls **games**. An **account** is someone who can log in, and a **player** is anyone on a scoresheet, with or without an account.
 
+**Example:** Ana has no account, so they're a guest player. The host adds Ana to Friday's session, which gives them a seat. Ana joins on their phone and gets a seat token. Their games belong to the seat, so they stay if the token is deleted.
+
 ```mermaid
 erDiagram
     ACCOUNT |o--|| PLAYER : "plays as"
@@ -51,21 +53,21 @@ erDiagram
     SEAT ||--o{ GAME : bowls
     GAME ||--o{ GAME_EDIT : history
     ACCOUNT ||--o{ LOGIN : "logs in with"
-    SEAT ||--o{ SEAT_TOKEN : "guest seat"
+    SEAT ||--o{ SEAT_TOKEN : "guest access"
 ```
 
-| Concept    | Is                                               | Table                                               |
-| ---------- | ------------------------------------------------ | --------------------------------------------------- |
-| Account    | Someone who can log in                           | `users`                                             |
-| Player     | Anyone on a scoresheet. A guest has no account   | `players`                                           |
-| Crew       | A lasting friend group, with a roster of players | `crews`, `crew_members`                             |
-| Session    | One bowling night                                | `sessions`                                          |
-| Team       | A side for one session                           | `teams`                                             |
-| Seat       | One player in one session                        | `session_players`                                   |
-| Game       | One game bowled from one seat                    | `games`                                             |
-| Game edit  | One saved version of a game                      | `game_edits`                                        |
-| Login      | A logged-in device                               | `auth_tokens` with `user_id` set                    |
-| Seat token | A guest's way into one session                   | `auth_tokens` with `session_id` and `player_id` set |
+| Concept    | Is                                                           | Table                                               |
+| ---------- | ------------------------------------------------------------ | --------------------------------------------------- |
+| Account    | Someone who can log in                                       | `users`                                             |
+| Player     | Anyone on a scoresheet, with or without an account (a guest) | `players`                                           |
+| Crew       | A lasting friend group, with a roster of players             | `crews`, `crew_members`                             |
+| Session    | One bowling night                                            | `sessions`                                          |
+| Team       | A side for one session                                       | `teams`                                             |
+| Seat       | One player in one session                                    | `session_players`                                   |
+| Game       | One game bowled from one seat                                | `games`                                             |
+| Game edit  | One saved version of a game                                  | `game_edits`                                        |
+| Login      | A logged-in device                                           | `auth_tokens` with `user_id` set                    |
+| Seat token | A guest's way into one session                               | `auth_tokens` with `session_id` and `player_id` set |
 
 ### Tables
 
@@ -84,7 +86,7 @@ erDiagram
     session_players ||--o{ games : bowls
     games ||--o{ game_edits : history
     users |o--o{ auth_tokens : logins
-    sessions |o--o{ auth_tokens : "guest seats"
+    sessions |o--o{ auth_tokens : "seat tokens"
 ```
 
 | Table             | Main columns                                                                                                 | Notes                                                                                   |
@@ -98,7 +100,7 @@ erDiagram
 | `session_players` | session_id, player_id, team_id (nullable), bowl_order                                                        |                                                                                         |
 | `games`           | session_id, player_id, game_no, mode (`frames`/`total`), rolls `int[]`, score, complete, version             | Unique on (session_id, player_id, game_no)                                              |
 | `game_edits`      | game_id, version, rolls, score, edited_by (player), edited_at                                                | One row per successful save                                                             |
-| `auth_tokens`     | token_hash, user_id or session_id + player_id, expires_at                                                    | Logins and guest seats                                                                  |
+| `auth_tokens`     | token_hash, user_id or session_id + player_id, expires_at                                                    | Logins and seat tokens                                                                  |
 
 - **Rolls are the source of truth.** In `frames` mode the server computes `score` and `complete` with the shared scorer and ignores any score the client sends. In `total` mode the typed score is stored as is, and the UI labels the game "score only".
 - **Stored vs computed:** `games.score` is stored so SQL can average it. Team totals, series, averages and leaderboards are queries.
@@ -122,16 +124,16 @@ erDiagram
 **Joining**
 
 1. Any logged-in user can host. For a crew session the host must be in the crew. The host picks players (from the roster or new guests), teams and order, and gets a join code.
-2. Others enter the code and tap their name in the seat list. A guest gets a seat token tied to that session and player.
+2. Others enter the code and tap their name in the seat list. A guest gets a seat token tied to that session and player. A seat can have several tokens, so a guest can use more than one device.
 3. Logged-in users on the player list get their seat automatically.
 
-Seat picks aren't verified, which is fine among friends. The host can remove a seat.
+Seat picks aren't verified, which is fine among friends. The host can revoke a guest's access, for example if someone picked the wrong name. This deletes all seat tokens for that seat but keeps the seat and its games. The guest can join again while the session is open.
 
-| Action                                                       | Host | Account in the session       | Guest                        |
-| ------------------------------------------------------------ | ---- | ---------------------------- | ---------------------------- |
-| Edit own games                                               | yes  | yes                          | yes                          |
-| Edit other players' games                                    | yes  | when `anyone_can_edit` is on | when `anyone_can_edit` is on |
-| Players, teams, order, edit toggle, lock, end, remove a seat | yes  | no                           | no                           |
+| Action                                                             | Host | Account in the session       | Guest                        |
+| ------------------------------------------------------------------ | ---- | ---------------------------- | ---------------------------- |
+| Edit own games                                                     | yes  | yes                          | yes                          |
+| Edit other players' games                                          | yes  | when `anyone_can_edit` is on | when `anyone_can_edit` is on |
+| Players, teams, order, edit toggle, lock, end, revoke guest access | yes  | no                           | no                           |
 
 `anyone_can_edit` starts on. One phone scoring for everyone needs nothing extra, since the host can edit every game.
 
@@ -139,7 +141,7 @@ Seat picks aren't verified, which is fine among friends. The host can remove a s
 
 - `open`: anyone with the code can join.
 - `locked`: no new joins, scoring continues. The host can unlock.
-- `ended`: scores final, code cleared, guest seats revoked, counted in stats.
+- `ended`: scores final, code cleared, seat tokens deleted, counted in stats.
 - A session ends by itself after 6 hours without a save, checked on each request (no cron job), so a host's dead phone doesn't keep the code alive.
 
 **Join codes:** 6 characters without look-alikes (0/O, 1/I/L), unique among open sessions, attempts rate-limited.
@@ -150,7 +152,7 @@ Seat picks aren't verified, which is fine among friends. The host can remove a s
 - First admin: sign up as `Krepre`, then on the server run `UPDATE users SET role = 'admin' WHERE username = 'krepre';`.
 - Password reset: the admin sets a temporary password, which also deletes that user's login tokens.
 - Passwords are hashed with bcryptjs.
-- Logins and guest seats use a random token in an httpOnly, Secure, SameSite=Lax cookie, stored hashed in `auth_tokens`. Deleting the row revokes it (logout, password reset, removed seat, ended session), which a JWT can't do.
+- Logins and guest access use a random token in an httpOnly, Secure, SameSite=Lax cookie, stored hashed in `auth_tokens`. Deleting the row revokes it (logout, password reset, revoked guest access, ended session), which a JWT can't do.
 - CSRF: SameSite=Lax plus JSON-only request bodies.
 
 ## Live updates and conflicts
