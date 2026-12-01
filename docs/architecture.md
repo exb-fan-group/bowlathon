@@ -191,12 +191,14 @@ Guest names aren't verified, which is fine among friends. If someone picks the w
 
 ## Accounts and auth
 
-- Public sign-up with username and password. Sign-up and login are rate-limited.
+- Public sign-up with username and password, which also logs them in. The player's name is the username as typed. Sign-up and login are rate-limited (limits are in [api.md](api.md#endpoints)).
+- Usernames are 3 to 20 letters, numbers or underscores. Passwords need at least 8 characters.
 - First admin: sign up as `Krepre`, then on the server run `UPDATE users SET role = 'admin' WHERE username = 'krepre';`.
 - Password reset: the admin sets a temporary password, which also deletes that user's login tokens.
-- Passwords are hashed with bcryptjs.
+- Passwords are hashed with bcryptjs (12 rounds). It ignores everything after 72 bytes, so sign-up rejects longer passwords.
 - Logins and guest access use a random token in an httpOnly, Secure, SameSite=Lax cookie, stored hashed in `auth_tokens`. The token and cookie both last 30 days, so closing the browser doesn't log anyone out. Deleting the row revokes it (logout, password reset, revoked guest access, ended session), which a JWT can't do.
-- CSRF: SameSite=Lax plus JSON-only request bodies.
+- In production the cookie is named `__Host-bowlathon`, so other `krepre.com` apps can't overwrite it. That name and `Secure` only work over HTTPS, so they're only used when `NODE_ENV=production`. The API container has to set it.
+- CSRF: SameSite=Lax, and every request except `GET` has to be sent as JSON. SameSite doesn't block other `krepre.com` apps, because browsers count them as the same site.
 
 ## Live updates and conflicts
 
