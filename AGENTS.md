@@ -37,4 +37,4 @@ Run from the repo root unless noted.
 - **Migrations** follow CONTRIBUTING.md#migrations. Never edit one that's on `main`, never run `migrate dev` or `migrate reset` against a shared database.
 - **Don't install packages without asking.** The team runs installs themselves.
 - **Style:** Prettier (no semicolons, single quotes) and ESLint decide formatting. LF line endings (`.gitattributes`).
-- **Tests:** new logic in `shared/` or the API gets a Vitest test next to it (`*.test.ts`). API tests use supertest on `createApp()`.
+- **Tests:** new logic in `shared/` or the API gets a Vitest test next to it (`*.test.ts`). API tests use supertest on `createApp()`. Backend tests run on `bowlathon_test`, which is recreated every run and emptied before each test, so tests don't clean up after themselves.
