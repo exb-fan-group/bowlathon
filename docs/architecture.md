@@ -33,9 +33,45 @@ Web app for our friend group to record bowling scores, run team nights like 2v2v
 
 The schema lives in [`backend/prisma/schema.prisma`](../backend/prisma/schema.prisma). Table names are plural because `user` and `group` are reserved words in Postgres. Login records are `auth_tokens`, so "session" always means a bowling session.
 
+### Concepts
+
+The model in plain words. A **crew** is a lasting friend group. A **session** is one bowling night, and each player in it has a **seat**. Each seat bowls **games**. An **account** is someone who can log in, and a **player** is anyone on a scoresheet, with or without an account.
+
 ```mermaid
 erDiagram
-    users ||--o| players : "plays as"
+    ACCOUNT |o--|| PLAYER : "plays as"
+    ACCOUNT ||--o{ CREW : owns
+    CREW }o--o{ PLAYER : roster
+    CREW |o--o{ SESSION : "nights of"
+    ACCOUNT ||--o{ SESSION : hosts
+    SESSION ||--o{ TEAM : has
+    SESSION ||--o{ SEAT : seats
+    PLAYER ||--o{ SEAT : "seated in"
+    TEAM |o--o{ SEAT : groups
+    SEAT ||--o{ GAME : bowls
+    GAME ||--o{ GAME_EDIT : history
+    ACCOUNT ||--o{ LOGIN : "logs in with"
+    SEAT ||--o{ SEAT_TOKEN : "guest seat"
+```
+
+| Concept    | Is                                               | Table                                               |
+| ---------- | ------------------------------------------------ | --------------------------------------------------- |
+| Account    | Someone who can log in                           | `users`                                             |
+| Player     | Anyone on a scoresheet. A guest has no account   | `players`                                           |
+| Crew       | A lasting friend group, with a roster of players | `crews`, `crew_members`                             |
+| Session    | One bowling night                                | `sessions`                                          |
+| Team       | A side for one session                           | `teams`                                             |
+| Seat       | One player in one session                        | `session_players`                                   |
+| Game       | One game bowled from one seat                    | `games`                                             |
+| Game edit  | One saved version of a game                      | `game_edits`                                        |
+| Login      | A logged-in device                               | `auth_tokens` with `user_id` set                    |
+| Seat token | A guest's way into one session                   | `auth_tokens` with `session_id` and `player_id` set |
+
+### Tables
+
+```mermaid
+erDiagram
+    users |o--|| players : "plays as"
     users ||--o{ crews : owns
     crews ||--o{ crew_members : roster
     players ||--o{ crew_members : "member of"
