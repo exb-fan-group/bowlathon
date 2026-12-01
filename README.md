@@ -109,3 +109,5 @@ npm run typecheck
 npm test
 npm run build
 ```
+
+`npm test` needs PostgreSQL running and `DATABASE_URL` set in `backend/.env`. The backend tests use a separate `bowlathon_test` database on the same server. It's deleted and recreated every run, so don't keep anything in it. Your `bowlathon` database isn't changed.
