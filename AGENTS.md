@@ -30,6 +30,7 @@ Run from the repo root unless noted.
 
 - **Scores come from rolls.** In `frames` mode the server computes `score` and `complete` with `scoreGame` from `@bowlathon/shared`. Never trust a score sent by the client, and never duplicate scoring logic.
 - **Every game save checks `version`** in the same `UPDATE ... WHERE id AND version` statement. Never read-then-write.
+- **Lock the session first.** Every transaction that changes a session's players, teams, games (including score saves), seat tokens, join code or stage locks its `sessions` row first, then checks the stage. See "Changes at the same time" in [docs/architecture.md](docs/architecture.md#sessions-and-permissions).
 - **The API contract is `shared/src/api/`.** Validate every request body with its schema. Errors use `{ error: { code, message } }` with a code from `errors.ts`. Update `docs/api.md` with every endpoint change.
 - **Backend `.ts` runs directly on Node (type stripping, no build).** No `enum`, `namespace` or constructor parameter properties. Use `import type` for types and `.ts` extensions on relative imports. `tsc` only type-checks.
 - **Prisma 7 only.** Install with `prisma@~7.10.1` and `@prisma/client@~7.10.1`; plain `npm install prisma` pulls the 8.0 RC. CLI config is `backend/prisma7.config.ts`.
