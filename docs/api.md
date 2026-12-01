@@ -9,7 +9,7 @@ Every error body is `{ "error": { "code": "...", "message": "..." } }`. Codes li
 | Code                | Status | When                                                                      |
 | ------------------- | ------ | ------------------------------------------------------------------------- |
 | `VALIDATION_FAILED` | 400    | Body fails its schema, or isn't valid JSON                                |
-| `UNAUTHENTICATED`   | 401    | No valid login or guest seat                                              |
+| `UNAUTHENTICATED`   | 401    | No valid login or seat token                                              |
 | `FORBIDDEN`         | 403    | Logged in, but not allowed (see the permissions table in architecture.md) |
 | `NOT_FOUND`         | 404    | No such endpoint or record                                                |
 | `VERSION_CONFLICT`  | 409    | `baseVersion` is stale. The body also holds the current `game`            |
