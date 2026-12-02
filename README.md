@@ -91,6 +91,16 @@ You can also pick one of the browser's device profiles. The list varies by brows
 
 If the page doesn't load, check that Windows Firewall allows Node.js on your private network. Use `--host` only on a network you trust, because other devices on it can open the app too.
 
+### With an AI tool
+
+If you use an AI coding tool, install [Playwright MCP](https://playwright.dev/docs/getting-started-mcp). It lets the tool open the app in a browser, resize it to the sizes in [Mobile view](#mobile-view) and use the keyboard, so it can check its own UI changes. The link has the setup for each tool. For Claude Code:
+
+```sh
+claude mcp add -s user playwright npx @playwright/mcp@latest
+```
+
+Use `-s user`. Without it, Claude Code saves it for the exact folder path, and on Windows it can treat `E:\Projects\bowlathon` and `e:\Projects\bowlathon` as different folders. Restart Claude Code afterwards, because it only loads MCP servers when a conversation starts.
+
 ## Troubleshooting
 
 - **`psql` is not recognized:** add `C:\Program Files\PostgreSQL\18\bin` to your PATH, then open a new terminal (restart VS Code if you use its terminal).

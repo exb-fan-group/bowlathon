@@ -18,3 +18,6 @@ backend/generated/
 !.vscode/settings.json
 .idea/
 .DS_Store
+
+# Snapshots and screenshots from Playwright MCP
+.playwright-mcp/
