@@ -10,7 +10,7 @@ Web app for our friend group to record bowling scores, run team nights like 2v2v
 | Backend         | Express 5, Prisma ORM 7, zod                                     |
 | Database        | PostgreSQL 18                                                    |
 | Runtime         | Node 26 LTS                                                      |
-| Tests           | Vitest, supertest                                                |
+| Tests           | Vitest, supertest, Testing Library with jsdom                    |
 | Lint and format | ESLint, Prettier                                                 |
 | Hosting         | Docker Compose on Krepre's homelab                               |
 | Design          | Figma                                                            |
