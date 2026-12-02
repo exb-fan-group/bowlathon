@@ -5,7 +5,8 @@ import { BrowserRouter } from 'react-router'
 import { App } from './App.tsx'
 import './index.css'
 
-const queryClient = new QueryClient()
+// The default is 3 retries, which keeps a spinner up for about 7 seconds when the API is down.
+const queryClient = new QueryClient({ defaultOptions: { queries: { retry: 1 } } })
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
