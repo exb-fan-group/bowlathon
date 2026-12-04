@@ -1,89 +1,120 @@
+
 import { Link } from 'react-router'
+import { Navbar } from '../components/Navbar'
 import { errorMessage, useLogOut, useMe } from '../lib/auth.ts'
 
-const linkClass = 'text-blue-700 underline'
+// Dear Krepre Maniego, Scuffed pa yung front end natin. Puro mga placeholder pa lang
+// nilalagay ko. Pa check muna kung gumagana pa rin yung auth sa ginawa ko HAHAHAHAHAHA
+// need feedback din sa UI/UX di pa ako sure kung okay na yung mga design. 
+// P.S blue lock themed sinuggest saakin ni Rafael kasi bowling is that serious pero iniisip ko pa yung
+// design para doon lol.
+// ikaw bahala kung imemerge mo na to sa main branch kaso in progress pa kasi yung mga design Im still shooting blanks.
 
-function LogInLinks() {
-  return (
-    <p className="mt-4 flex gap-4">
-      <Link to="/login" className={linkClass}>
-        Log in
-      </Link>
-      <Link to="/signup" className={linkClass}>
-        Sign up
-      </Link>
-    </p>
-  )
-}
+const features = [
+  {
+    title: 'Track Scores',
+    description: 'Log games frame by frame or by final score.',
+  },
+  {
+    title: 'Play as a Team',
+    description:
+      'Create crews, set teams, and bowl together. OR DEVOUR YOUR ENEMIES',
+  },
+  {
+    title: 'Build History',
+    description: 'Keep game results, averages, and crew leaderboards.',
+  },
+]
+
+const primaryButtonClass =
+  'rounded-2xl bg-slate-800 px-6 py-4 text-center font-semibold text-white transition hover:bg-slate-700'
+
+const secondaryButtonClass =
+  'rounded-2xl border-2 border-slate-700 px-6 py-4 text-center font-semibold text-slate-800 transition hover:bg-slate-100'
 
 function Status() {
   const me = useMe()
   const logOut = useLogOut()
 
-  // Only when there's nothing to show. A failed refetch keeps showing the last answer.
   if (me.data === undefined) {
     if (me.isError) {
       return (
-        <div className="mt-4">
-          <p role="alert" className="rounded border border-red-600 bg-red-50 p-3 text-red-800">
+        <div className="flex flex-col gap-3">
+          <p role="alert" className="text-red-700">
             Couldn't load your account. {errorMessage(me.error)}
           </p>
-          {/* Refetching puts a query with no data back to pending, which shows "Loading…". */}
+
           <button
             type="button"
             onClick={() => me.refetch()}
-            className="mt-3 rounded border border-gray-400 px-4 py-2"
+            className={secondaryButtonClass}
           >
             Try again
           </button>
         </div>
       )
     }
+
     return (
-      <p role="status" className="mt-4">
-        Loading…
+      <p role="status" className="text-slate-600">
+        Loading account...
       </p>
     )
   }
 
   if (me.data === null) {
     return (
-      <>
-        <p className="mt-4">You're not logged in.</p>
-        <LogInLinks />
-      </>
+      <div className="flex flex-col gap-3">
+        <p className="text-slate-600">You're not logged in.</p>
+
+        <Link to="/login" className={primaryButtonClass}>
+          Log in →
+        </Link>
+
+        <Link to="/signup" className={secondaryButtonClass}>
+          Create account
+        </Link>
+      </div>
     )
   }
 
-  // Leaving a session comes with joining in #5, since logging out deletes the seat token.
   if (me.data.type === 'guest') {
     return (
-      <>
-        <p className="mt-4">
+      <div className="flex flex-col gap-3">
+        <p className="text-slate-600">
           In a session as <strong>{me.data.name}</strong> (guest).
         </p>
-        <LogInLinks />
-      </>
+
+        <Link to="/login" className={primaryButtonClass}>
+          Log in →
+        </Link>
+
+        <Link to="/signup" className={secondaryButtonClass}>
+          Create account
+        </Link>
+      </div>
     )
   }
 
   return (
-    <div className="mt-4">
-      <p>
-        Logged in as <strong>{me.data.name}</strong>.
+    <div className="flex flex-col gap-3">
+      <p className="text-slate-600">
+        Logged in as <strong className="text-slate-900">{me.data.name}</strong>.
       </p>
+
       {logOut.isError && (
-        <p role="alert" className="mt-3 rounded border border-red-600 bg-red-50 p-3 text-red-800">
+        <p role="alert" className="text-red-700">
           Couldn't log out. {errorMessage(logOut.error)}
         </p>
       )}
+
       <button
         type="button"
         onClick={() => logOut.mutate()}
         disabled={logOut.isPending}
-        className="mt-3 rounded border border-gray-400 px-4 py-2 disabled:opacity-60"
+        className={`${primaryButtonClass} disabled:opacity-60`}
       >
-        {logOut.isPending ? 'Logging out…' : 'Log out'}
+        {logOut.isPending ? 'Logging out...' : 'Log out'}
       </button>
     </div>
   )
@@ -91,9 +122,67 @@ function Status() {
 
 export function Home() {
   return (
-    <main className="mx-auto max-w-md p-6">
-      <h1 className="text-3xl font-bold">Bowlathon</h1>
-      <Status />
+    <main className="min-h-screen bg-slate-50 text-slate-900">
+      <Navbar />
+
+      {/* Hero section */}
+      <header className="mx-auto flex max-w-6xl flex-col gap-10 px-5 py-12 sm:px-8 lg:flex-row lg:items-center lg:gap-16 lg:py-20">
+        <div className="flex flex-1 flex-col gap-6">
+          <h1 className="text-4xl font-extrabold leading-tight sm:text-5xl lg:text-6xl">
+            Your Gang.
+            <br />
+            Your "Friends".
+            <br />
+            <span className="text-slate-600">Devour</span> Them.
+          </h1>
+
+          <p className="text-lg leading-relaxed text-slate-600 sm:text-xl">
+            Track your scores, play team nights, team up with your squad.
+            Devour your enemies. Kill everyone and leave no one alive.
+            Bowling is that serious.
+          </p>
+
+          {/* Authentication status and actions */}
+          <div className="flex flex-col gap-4 sm:max-w-md">
+            <Status />
+
+            {/* Future feature: joining a session with a code. Can you fact check this Krepre*/}
+            <p className="text-center">
+              <span className="cursor-pointer font-semibold text-slate-700 underline transition hover:text-slate-950">
+                Join with a code
+              </span>
+            </p>
+          </div>
+        </div>
+
+        {/* TODO: Think if we should commit adding an artwork here or maybe introduce a different component */}
+        <div className="flex min-h-64 flex-1 flex-col items-center justify-center rounded-3xl border-2 border-dashed border-slate-300 bg-slate-100 p-8 text-center">
+          <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-slate-300 text-2xl font-bold text-slate-800">
+            +
+          </div>
+
+          <h2 className="text-xl font-bold">Hero artwork</h2>
+          <p className="mt-2 text-slate-600">Illustration slot</p>
+        </div>
+      </header>
+
+      {/* TODO Think if we should keep this section, if we do add a icons for this section */}
+      <section className="mx-auto flex max-w-6xl flex-col gap-10 px-5 py-12 sm:px-8 md:flex-row md:gap-8">
+        {features.map((feature) => (
+          <article key={feature.title} className="flex flex-1 items-start gap-4">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-slate-200 font-bold text-slate-800">
+              +
+            </div>
+
+            <div>
+              <h2 className="text-xl font-bold">{feature.title}</h2>
+              <p className="mt-2 leading-relaxed text-slate-600">
+                {feature.description}
+              </p>
+            </div>
+          </article>
+        ))}
+      </section>
     </main>
   )
 }
