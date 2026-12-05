@@ -10,6 +10,31 @@ import { errorMessage, useLogOut, useMe } from '../lib/auth.ts'
 // design para doon lol.
 // ikaw bahala kung imemerge mo na to sa main branch kaso in progress pa kasi yung mga design Im still shooting blanks.
 
+/*
+ * TODO: Homepage improvements
+ *
+ * DESIGN
+ * - [ ] Create and finalize the Bowlathon color palette.
+ * - [ ] Establish reusable design tokens (colors, typography, spacing, etc.).
+ * - [ ] Finalize the landing page design based on the Figma reference.
+ * - [ ] Replace placeholder artwork and icons with actual assets.
+ *
+ * NAVIGATION
+ * - [ ] Finalize Navbar styling and responsive behavior.
+ * - [ ] Add navigation to the other landing page sections.
+ * - [ ] Implement the About page and its navigation link.
+ *
+ * FUNCTIONALITY
+ * - [ ] Implement the "Join with a code" feature? (Na mention to sa architecture no?)
+ * - [ ] Design and implement the authenticated user homepage.
+ * - [ ] Add the necessary pages and flows after login and signup.
+ *
+ * QUALITY
+ * - [ ] Test responsive layouts (360px, 390px, and desktop).
+ * - [ ] Check keyboard navigation and accessibility.
+ * - [ ] Verify authentication states and existing tests.
+ */
+
 const features = [
   {
     title: 'Track Scores',
@@ -27,10 +52,10 @@ const features = [
 ]
 
 const primaryButtonClass =
-  'rounded-2xl bg-slate-800 px-6 py-4 text-center font-semibold text-white transition hover:bg-slate-700'
+  'rounded-2xl bg-slate-800 px-6 py-4 text-center text-base font-medium text-white transition hover:bg-slate-700'
 
 const secondaryButtonClass =
-  'rounded-2xl border-2 border-slate-700 px-6 py-4 text-center font-semibold text-slate-800 transition hover:bg-slate-100'
+  'rounded-2xl border-2 border-slate-700 px-6 py-4 text-center text-base font-medium text-slate-800 transition hover:bg-slate-100'
 
 function Status() {
   const me = useMe()
@@ -56,7 +81,7 @@ function Status() {
     }
 
     return (
-      <p role="status" className="text-slate-600">
+      <p role="status" className="text-sm text-slate-600">
         Loading account...
       </p>
     )
@@ -65,7 +90,7 @@ function Status() {
   if (me.data === null) {
     return (
       <div className="flex flex-col gap-3">
-        <p className="text-slate-600">You're not logged in.</p>
+        <p className="text-sm text-slate-600">You're not logged in.</p>
 
         <Link to="/login" className={primaryButtonClass}>
           Log in →
@@ -81,7 +106,7 @@ function Status() {
   if (me.data.type === 'guest') {
     return (
       <div className="flex flex-col gap-3">
-        <p className="text-slate-600">
+        <p className="text-sm text-slate-600">
           In a session as <strong>{me.data.name}</strong> (guest).
         </p>
 
@@ -98,7 +123,7 @@ function Status() {
 
   return (
     <div className="flex flex-col gap-3">
-      <p className="text-slate-600">
+      <p className="text-sm text-slate-600">
         Logged in as <strong className="text-slate-900">{me.data.name}</strong>.
       </p>
 
@@ -128,7 +153,7 @@ export function Home() {
       {/* Hero section */}
       <header className="mx-auto flex max-w-6xl flex-col gap-10 px-5 py-12 sm:px-8 lg:flex-row lg:items-center lg:gap-16 lg:py-20">
         <div className="flex flex-1 flex-col gap-6">
-          <h1 className="text-4xl font-extrabold leading-tight sm:text-5xl lg:text-6xl">
+          <h1 className="font-display text-3xl font-bold leading-tight lg:text-4xl">
             Your Gang.
             <br />
             Your "Friends".
@@ -136,7 +161,7 @@ export function Home() {
             <span className="text-slate-600">Devour</span> Them.
           </h1>
 
-          <p className="text-lg leading-relaxed text-slate-600 sm:text-xl">
+          <p className="text-base leading-relaxed text-slate-600">
             Track your scores, play team nights, team up with your squad.
             Devour your enemies. Kill everyone and leave no one alive.
             Bowling is that serious.
@@ -147,8 +172,8 @@ export function Home() {
             <Status />
 
             {/* Future feature: joining a session with a code. Can you fact check this Krepre*/}
-            <p className="text-center">
-              <span className="cursor-pointer font-semibold text-slate-700 underline transition hover:text-slate-950">
+            <p className="text-center text-base font-medium">
+              <span className="cursor-pointer text-slate-700 underline transition hover:text-slate-950">
                 Join with a code
               </span>
             </p>
@@ -161,8 +186,10 @@ export function Home() {
             +
           </div>
 
-          <h2 className="text-xl font-bold">Hero artwork</h2>
-          <p className="mt-2 text-slate-600">Illustration slot</p>
+          <h2 className="font-display text-2xl font-semibold lg:text-[28px]">
+            Hero artwork
+          </h2>
+          <p className="mt-2 text-sm text-slate-600">Illustration slot</p>
         </div>
       </header>
 
@@ -175,8 +202,10 @@ export function Home() {
             </div>
 
             <div>
-              <h2 className="text-xl font-bold">{feature.title}</h2>
-              <p className="mt-2 leading-relaxed text-slate-600">
+              <h2 className="font-display text-lg font-semibold lg:text-xl">
+                {feature.title}
+              </h2>
+              <p className="mt-2 text-base leading-relaxed text-slate-600">
                 {feature.description}
               </p>
             </div>
