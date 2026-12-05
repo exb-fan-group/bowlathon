@@ -1,16 +1,25 @@
+import { Link } from 'react-router'
+
 export function Navbar() {
   return (
-    <nav className="bg-slate-800 text-white border-b-4 border-slate-500">
+    <nav className="bg-brand-dark text-brand-light border-b-4 border-brand-accent">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
+        {/* yung title. Need ng talaga ng Logo?*/}
         <div className="flex items-center gap-3">
-          <p className="h-12 w-12 rounded-full bg-slate-400"></p>
-          <h2>Bowl Lock</h2>
+          <div className="h-12 w-12 rounded-full bg-brand-cyan"></div>
+          <h2 className="font-display text-xl font-bold">Bowl Lock</h2>
         </div>
 
-        <div className="flex items-center gap-6">
+        {/* navigation links. Should be dynamic? Home page at about page
+            wala pa, WIP */}
+        <div>
           <ul className="flex items-center gap-6">
-            <li>Home</li>
-            <li>About</li>
+            <li>
+              <Link to="/">Home</Link>
+            </li>
+            <li>
+              <Link to="/about">About</Link>
+            </li>
           </ul>
         </div>
       </div>

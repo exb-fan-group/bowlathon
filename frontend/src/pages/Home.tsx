@@ -1,11 +1,10 @@
-
 import { Link } from 'react-router'
 import { Navbar } from '../components/Navbar'
 import { errorMessage, useLogOut, useMe } from '../lib/auth.ts'
 
 // Dear Krepre Maniego, Scuffed pa yung front end natin. Puro mga placeholder pa lang
 // nilalagay ko. Pa check muna kung gumagana pa rin yung auth sa ginawa ko HAHAHAHAHAHA
-// need feedback din sa UI/UX di pa ako sure kung okay na yung mga design. 
+// need feedback din sa UI/UX di pa ako sure kung okay na yung mga design.
 // P.S blue lock themed sinuggest saakin ni Rafael kasi bowling is that serious pero iniisip ko pa yung
 // design para doon lol.
 // ikaw bahala kung imemerge mo na to sa main branch kaso in progress pa kasi yung mga design Im still shooting blanks.
@@ -35,27 +34,11 @@ import { errorMessage, useLogOut, useMe } from '../lib/auth.ts'
  * - [ ] Verify authentication states and existing tests.
  */
 
-const features = [
-  {
-    title: 'Track Scores',
-    description: 'Log games frame by frame or by final score.',
-  },
-  {
-    title: 'Play as a Team',
-    description:
-      'Create crews, set teams, and bowl together. OR DEVOUR YOUR ENEMIES',
-  },
-  {
-    title: 'Build History',
-    description: 'Keep game results, averages, and crew leaderboards.',
-  },
-]
-
 const primaryButtonClass =
-  'rounded-2xl bg-slate-800 px-6 py-4 text-center text-base font-medium text-white transition hover:bg-slate-700'
+  'rounded-2xl bg-brand-primary px-6 py-4 text-center text-base font-semibold text-brand-light transition hover:bg-brand-dark'
 
 const secondaryButtonClass =
-  'rounded-2xl border-2 border-slate-700 px-6 py-4 text-center text-base font-medium text-slate-800 transition hover:bg-slate-100'
+  'rounded-2xl border-2 border-brand-primary px-6 py-4 text-center text-base font-semibold text-brand-primary transition hover:bg-brand-light/30'
 
 function Status() {
   const me = useMe()
@@ -69,11 +52,7 @@ function Status() {
             Couldn't load your account. {errorMessage(me.error)}
           </p>
 
-          <button
-            type="button"
-            onClick={() => me.refetch()}
-            className={secondaryButtonClass}
-          >
+          <button type="button" onClick={() => me.refetch()} className={secondaryButtonClass}>
             Try again
           </button>
         </div>
@@ -147,71 +126,48 @@ function Status() {
 
 export function Home() {
   return (
-    <main className="min-h-screen bg-slate-50 text-slate-900">
+    <main className="min-h-screen bg-brand-light/20 bg-[url('/images/puzzle-background.svg')] bg-repeat bg-[length:360px_auto] text-brand-dark">
       <Navbar />
 
       {/* Hero section */}
-      <header className="mx-auto flex max-w-6xl flex-col gap-10 px-5 py-12 sm:px-8 lg:flex-row lg:items-center lg:gap-16 lg:py-20">
-        <div className="flex flex-1 flex-col gap-6">
-          <h1 className="font-display text-3xl font-bold leading-tight lg:text-4xl">
+      <header className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-5 py-12 sm:px-8 lg:grid-cols-2 lg:items-center lg:gap-x-16 lg:gap-y-8 lg:py-20">
+        {/* Hero text */}
+        <div className="flex flex-col items-center gap-6 text-center lg:col-start-1 lg:row-start-1">
+          <h1 className="font-display text-4xl font-bold leading-[1.15] sm:text-5xl lg:text-6xl">
             Your Gang.
             <br />
             Your "Friends".
             <br />
-            <span className="text-slate-600">Devour</span> Them.
+            <span className="text-brand-accent">Devour</span> Them.
           </h1>
 
-          <p className="text-base leading-relaxed text-slate-600">
-            Track your scores, play team nights, team up with your squad.
-            Devour your enemies. Kill everyone and leave no one alive.
-            Bowling is that serious.
+          <p className="text-base leading-relaxed text-text-muted">
+            Track your scores, play team nights, team up with your squad. Devour your enemies. Kill
+            everyone and leave no one alive. Bowling is that serious.
           </p>
-
-          {/* Authentication status and actions */}
-          <div className="flex flex-col gap-4 sm:max-w-md">
-            <Status />
-
-            {/* Future feature: joining a session with a code. Can you fact check this Krepre*/}
-            <p className="text-center text-base font-medium">
-              <span className="cursor-pointer text-slate-700 underline transition hover:text-slate-950">
-                Join with a code
-              </span>
-            </p>
-          </div>
         </div>
 
-        {/* TODO: Think if we should commit adding an artwork here or maybe introduce a different component */}
-        <div className="flex min-h-64 flex-1 flex-col items-center justify-center rounded-3xl border-2 border-dashed border-slate-300 bg-slate-100 p-8 text-center">
-          <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-slate-300 text-2xl font-bold text-slate-800">
-            +
-          </div>
+        {/* Hero artwork */}
+        <div className="flex items-center justify-center lg:col-start-2 lg:row-start-1 lg:row-span-2">
+          <img
+            src="/images/bowl-lock-hero.webp"
+            alt="Bowl Lock hero artwork"
+            className="h-auto w-full max-w-2xl rounded-3xl object-cover"
+          />
+        </div>
 
-          <h2 className="font-display text-2xl font-semibold lg:text-[28px]">
-            Hero artwork
-          </h2>
-          <p className="mt-2 text-sm text-slate-600">Illustration slot</p>
+        {/* Authentication status and actions */}
+        <div className="mx-auto flex w-full max-w-md flex-col gap-4 text-center lg:col-start-1 lg:row-start-2">
+          <Status />
+
+          {/* Future feature: joining a session with a code */}
+          <p className="text-center text-base font-medium">
+            <span className="cursor-pointer text-slate-700 underline transition hover:text-slate-950">
+              Join with a code
+            </span>
+          </p>
         </div>
       </header>
-
-      {/* TODO Think if we should keep this section, if we do add a icons for this section */}
-      <section className="mx-auto flex max-w-6xl flex-col gap-10 px-5 py-12 sm:px-8 md:flex-row md:gap-8">
-        {features.map((feature) => (
-          <article key={feature.title} className="flex flex-1 items-start gap-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-slate-200 font-bold text-slate-800">
-              +
-            </div>
-
-            <div>
-              <h2 className="font-display text-lg font-semibold lg:text-xl">
-                {feature.title}
-              </h2>
-              <p className="mt-2 text-base leading-relaxed text-slate-600">
-                {feature.description}
-              </p>
-            </div>
-          </article>
-        ))}
-      </section>
     </main>
   )
 }
