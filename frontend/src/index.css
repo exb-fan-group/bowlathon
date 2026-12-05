@@ -1,1 +1,26 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Tomorrow:wght@600;700&display=swap');
 @import 'tailwindcss';
+
+@theme {
+  /* Baguhin lang to para I-test ibang palettes */
+  --color-brand-dark: #353a4c;
+  --color-brand-primary: #394988;
+  --color-brand-accent: #367adf;
+  --color-brand-cyan: #4face5;
+  --color-brand-light: #aed5f5;
+
+  /* Text and backgrounds */
+  --color-text-muted: #535f76;
+  --color-border-soft: #a6bad3;
+  --color-surface-light: #cad9e9;
+
+  /* Typography */
+  --font-display: 'Tomorrow', system-ui, sans-serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+  }
+}
