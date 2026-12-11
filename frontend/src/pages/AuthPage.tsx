@@ -2,6 +2,8 @@ import { ApiError, LogIn, SignUp, type Caller } from '@bowlathon/shared'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useId, useRef, useState, type FormEvent } from 'react'
 import { Link, Navigate } from 'react-router'
+import { Button } from '../components/Button.tsx'
+import { TextInput } from '../components/TextInput.tsx'
 import { apiFetch } from '../lib/api.ts'
 import { errorMessage, switchCaller, useMe } from '../lib/auth.ts'
 
@@ -27,9 +29,6 @@ const MODES = {
 } as const
 
 type Field = 'username' | 'password'
-
-const inputClass =
-  'mt-2 block min-h-16 w-full rounded-xl border border-border-soft bg-white/90 px-4 py-4 text-base text-brand-dark placeholder:text-text-muted focus:border-brand-accent focus:outline-none focus:ring-2 focus:ring-brand-accent/30 aria-invalid:border-red-600'
 
 export function AuthPage({ mode }: { mode: keyof typeof MODES }) {
   const { title, description, path, schema, pending, password, other } = MODES[mode]
@@ -97,125 +96,85 @@ export function AuthPage({ mode }: { mode: keyof typeof MODES }) {
     auth.mutate(parsed.data)
   }
 
-  const describedBy = (field: Field, hint?: boolean) =>
-    [hint && `${id}-${field}-hint`, errors[field] && `${id}-${field}-error`]
-      .filter(Boolean)
-      .join(' ') || undefined
-
   return (
-    <section className="mx-auto w-full max-w-3xl px-6 py-12 sm:px-8 sm:py-16">
-      {/* Page heading */}
-      <div className="mb-8 flex flex-col gap-3">
-        <p className="font-sans text-sm font-bold tracking-[0.15em] text-brand-primary sm:text-base">
-          PLAYER ACCESS
-        </p>
-
-        <h1 className="font-display text-4xl font-bold leading-tight sm:text-5xl">{title}</h1>
-
-        <p className="text-base leading-relaxed text-text-muted sm:text-xl">{description}</p>
-      </div>
-
-      <form onSubmit={onSubmit} noValidate className="flex flex-col gap-6">
-        {/* General server error */}
-        {formError && (
-          <p role="alert" className="rounded-xl border border-red-300 bg-red-50 p-4 text-red-800">
-            {formError}
+    <section className="mx-auto w-full max-w-3xl px-6 py-12 sm:px-8 sm:py-16 lg:pt-24">
+      <div className="mx-auto max-w-2xl rounded-2xl border border-border-default/70 bg-surface/85 p-6 shadow-2xl backdrop-blur-sm sm:p-8">
+        {/* Page heading */}
+        <div className="mb-8 flex flex-col gap-3">
+          <p className="font-sans text-sm font-bold tracking-[0.15em] text-brand-primary sm:text-base">
+            PLAYER ACCESS
           </p>
-        )}
 
-        {/* Username */}
-        <div>
-          <label htmlFor={`${id}-username`} className="block text-lg font-medium sm:text-xl">
-            Username
-          </label>
+          <h1 className="font-display text-4xl font-bold leading-tight sm:text-5xl">{title}</h1>
 
-          {mode === 'signup' && (
-            <p id={`${id}-username-hint`} className="mt-1 text-sm text-text-muted">
-              3 to 20 letters, numbers or underscores
+          <p className="text-base leading-relaxed text-text-muted sm:text-xl">{description}</p>
+        </div>
+
+        <form onSubmit={onSubmit} noValidate className="flex flex-col gap-6">
+          {/* General server error */}
+          {formError && (
+            <p role="alert" className="rounded-xl border border-red-300 bg-red-50 p-4 text-red-800">
+              {formError}
             </p>
           )}
 
-          <input
+          {/* Username */}
+          <TextInput
             id={`${id}-username`}
+            label="Username"
+            hint={mode === 'signup' ? '3 to 20 letters, numbers or underscores' : undefined}
+            error={errors.username}
             name="username"
             autoComplete="username"
             autoCapitalize="none"
             autoCorrect="off"
             spellCheck={false}
             placeholder="Enter your username"
-            aria-invalid={errors.username ? true : undefined}
-            aria-describedby={describedBy('username', mode === 'signup')}
-            className={inputClass}
           />
 
-          {errors.username && (
-            <p id={`${id}-username-error`} className="mt-2 text-sm text-red-700">
-              {errors.username}
-            </p>
-          )}
-        </div>
-
-        {/* Password */}
-        <div>
-          <label htmlFor={`${id}-password`} className="block text-lg font-medium sm:text-xl">
-            Password
-          </label>
-
-          {mode === 'signup' && (
-            <p id={`${id}-password-hint`} className="mt-1 text-sm text-text-muted">
-              At least 8 characters
-            </p>
-          )}
-
-          <input
-            id={`${id}-password`}
-            name="password"
-            type={showPassword ? 'text' : 'password'}
-            autoComplete={password}
-            placeholder={mode === 'signup' ? 'Create a password' : 'Enter your password'}
-            aria-invalid={errors.password ? true : undefined}
-            aria-describedby={describedBy('password', mode === 'signup')}
-            className={inputClass}
-          />
-
-          {errors.password && (
-            <p id={`${id}-password-error`} className="mt-2 text-sm text-red-700">
-              {errors.password}
-            </p>
-          )}
-
-          {/* Password visibility */}
-          <label className="mt-3 flex w-fit cursor-pointer items-center gap-2 text-sm text-text-muted">
-            <input
-              type="checkbox"
-              checked={showPassword}
-              onChange={(event) => setShowPassword(event.target.checked)}
-              className="size-4 accent-brand-primary"
+          {/* Password */}
+          <div className="flex flex-col gap-3">
+            <TextInput
+              id={`${id}-password`}
+              label="Password"
+              hint={mode === 'signup' ? 'At least 8 characters' : undefined}
+              error={errors.password}
+              name="password"
+              type={showPassword ? 'text' : 'password'}
+              autoComplete={password}
+              placeholder={mode === 'signup' ? 'Create a password' : 'Enter your password'}
             />
-            Show password
-          </label>
-        </div>
 
-        {/* Submit */}
-        <button
-          type="submit"
-          disabled={auth.isPending}
-          className="w-full rounded-2xl bg-brand-primary px-6 py-4 text-base font-semibold text-brand-light transition hover:bg-brand-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent disabled:cursor-not-allowed disabled:opacity-60 sm:text-lg"
-        >
-          {auth.isPending ? pending : title}
-        </button>
-      </form>
+            {/* Password visibility */}
+            {/* No name, so it isn't sent with the form. */}
+            <label className="flex w-fit cursor-pointer items-center gap-2 text-sm text-text-muted">
+              <input
+                type="checkbox"
+                checked={showPassword}
+                onChange={(event) => setShowPassword(event.target.checked)}
+                className="size-4 accent-brand-primary"
+              />
+              Show password
+            </label>
+          </div>
 
-      {/* Switch between login and signup */}
-      <p className="mt-8 text-center text-base font-medium text-brand-primary sm:text-lg">
-        {other.text}{' '}
-        <Link
-          to={other.to}
-          className="underline decoration-2 underline-offset-4 hover:text-brand-accent focus-visible:outline-2 focus-visible:outline-offset-2"
-        >
-          {other.link}
-        </Link>
-      </p>
+          {/* Submit */}
+          <Button type="submit" disabled={auth.isPending} className="w-full">
+            {auth.isPending ? pending : title}
+          </Button>
+        </form>
+
+        {/* Switch between login and signup */}
+        <p className="mt-8 text-center text-base font-medium text-text-body sm:text-lg">
+          {other.text}{' '}
+          <Link
+            to={other.to}
+            className="underline decoration-2 underline-offset-4 hover:text-brand-accent focus-visible:outline-2 focus-visible:outline-offset-2"
+          >
+            {other.link}
+          </Link>
+        </p>
+      </div>
     </section>
   )
 }

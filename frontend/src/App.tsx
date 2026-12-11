@@ -5,7 +5,7 @@ import { Home } from './pages/Home.tsx'
 
 function AppLayout() {
   return (
-    <div className="min-h-screen bg-brand-light/20 bg-[url('/images/puzzle-background.svg')] bg-repeat bg-[length:360px_auto] text-brand-dark">
+    <div className="min-h-screen bg-page bg-[url('/images/puzzle-background.svg')] bg-repeat bg-[length:1080px_auto] text-text-body">
       <Navbar />
       <main>
         <Outlet />
