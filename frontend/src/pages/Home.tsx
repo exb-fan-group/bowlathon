@@ -1,67 +1,36 @@
 import { Link } from 'react-router'
-import { Navbar } from '../components/Navbar'
 import { errorMessage, useLogOut, useMe } from '../lib/auth.ts'
 
-// Dear Krepre Maniego, Scuffed pa yung front end natin. Puro mga placeholder pa lang
-// nilalagay ko. Pa check muna kung gumagana pa rin yung auth sa ginawa ko HAHAHAHAHAHA
-// need feedback din sa UI/UX di pa ako sure kung okay na yung mga design.
-// P.S blue lock themed sinuggest saakin ni Rafael kasi bowling is that serious pero iniisip ko pa yung
-// design para doon lol.
-// ikaw bahala kung imemerge mo na to sa main branch kaso in progress pa kasi yung mga design Im still shooting blanks.
-
-/*
- * TODO: Homepage improvements
- *
- * DESIGN
- * - [ ] Create and finalize the Bowlathon color palette.
- * - [ ] Establish reusable design tokens (colors, typography, spacing, etc.).
- * - [ ] Finalize the landing page design based on the Figma reference.
- * - [ ] Replace placeholder artwork and icons with actual assets.
- *
- * NAVIGATION
- * - [ ] Finalize Navbar styling and responsive behavior.
- * - [ ] Add navigation to the other landing page sections.
- * - [ ] Implement the About page and its navigation link.
- *
- * FUNCTIONALITY
- * - [ ] Implement the "Join with a code" feature? (Na mention to sa architecture no?)
- * - [ ] Design and implement the authenticated user homepage.
- * - [ ] Add the necessary pages and flows after login and signup.
- *
- * QUALITY
- * - [ ] Test responsive layouts (360px, 390px, and desktop).
- * - [ ] Check keyboard navigation and accessibility.
- * - [ ] Verify authentication states and existing tests.
- */
-
 const primaryButtonClass =
-  'rounded-2xl bg-brand-primary px-6 py-4 text-center text-base font-semibold text-brand-light transition hover:bg-brand-dark'
+  'rounded-2xl bg-brand-primary px-6 py-3 text-center text-base font-semibold text-brand-light transition hover:bg-brand-dark'
 
 const secondaryButtonClass =
-  'rounded-2xl border-2 border-brand-primary px-6 py-4 text-center text-base font-semibold text-brand-primary transition hover:bg-brand-light/30'
+  'rounded-2xl border-2 border-brand-primary px-6 py-3 text-center text-base font-semibold text-brand-primary transition hover:bg-brand-light/30'
 
 function Status() {
   const me = useMe()
   const logOut = useLogOut()
 
+  // Only when there's nothing to show. A failed refetch keeps showing the last answer.
   if (me.data === undefined) {
     if (me.isError) {
       return (
         <div className="flex flex-col gap-3">
-          <p role="alert" className="text-red-700">
+          <p role="alert" className="rounded border border-red-300 bg-red-50 p-3 text-red-800">
             Couldn't load your account. {errorMessage(me.error)}
           </p>
 
           <button type="button" onClick={() => me.refetch()} className={secondaryButtonClass}>
             Try again
           </button>
+          {/* Refetching puts a query with no data back to pending, which shows "Loading…". */}
         </div>
       )
     }
 
     return (
-      <p role="status" className="text-sm text-slate-600">
-        Loading account...
+      <p role="status" className="text-sm text-text-muted">
+        Loading…
       </p>
     )
   }
@@ -69,10 +38,10 @@ function Status() {
   if (me.data === null) {
     return (
       <div className="flex flex-col gap-3">
-        <p className="text-sm text-slate-600">You're not logged in.</p>
+        <p className="text-sm text-text-muted">You're not logged in.</p>
 
         <Link to="/login" className={primaryButtonClass}>
-          Log in →
+          Log in <span aria-hidden="true">→</span>
         </Link>
 
         <Link to="/signup" className={secondaryButtonClass}>
@@ -82,15 +51,16 @@ function Status() {
     )
   }
 
+  // Leaving a session comes with joining in #5, since logging out deletes the seat token.
   if (me.data.type === 'guest') {
     return (
       <div className="flex flex-col gap-3">
-        <p className="text-sm text-slate-600">
+        <p className="text-sm text-text-muted">
           In a session as <strong>{me.data.name}</strong> (guest).
         </p>
 
         <Link to="/login" className={primaryButtonClass}>
-          Log in →
+          Log in <span aria-hidden="true">→</span>
         </Link>
 
         <Link to="/signup" className={secondaryButtonClass}>
@@ -102,12 +72,12 @@ function Status() {
 
   return (
     <div className="flex flex-col gap-3">
-      <p className="text-sm text-slate-600">
-        Logged in as <strong className="text-slate-900">{me.data.name}</strong>.
+      <p className="text-sm text-text-muted">
+        Logged in as <strong className="text-brand-dark">{me.data.name}</strong>.
       </p>
 
       {logOut.isError && (
-        <p role="alert" className="text-red-700">
+        <p role="alert" className="rounded border border-red-300 bg-red-50 p-3 text-red-800">
           Couldn't log out. {errorMessage(logOut.error)}
         </p>
       )}
@@ -118,7 +88,7 @@ function Status() {
         disabled={logOut.isPending}
         className={`${primaryButtonClass} disabled:opacity-60`}
       >
-        {logOut.isPending ? 'Logging out...' : 'Log out'}
+        {logOut.isPending ? 'Logging out…' : 'Log out'}
       </button>
     </div>
   )
@@ -126,14 +96,17 @@ function Status() {
 
 export function Home() {
   return (
-    <main className="min-h-screen bg-brand-light/20 bg-[url('/images/puzzle-background.svg')] bg-repeat bg-[length:360px_auto] text-brand-dark">
-      <Navbar />
-
+    <>
       {/* Hero section */}
-      <header className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-5 py-12 sm:px-8 lg:grid-cols-2 lg:items-center lg:gap-x-16 lg:gap-y-8 lg:py-20">
+      <header className="mx-auto grid min-h-[calc(100svh-6rem)] max-w-7xl grid-cols-1 content-center gap-7 px-5 py-8 sm:px-8 lg:grid-cols-2 lg:items-center lg:gap-x-16 lg:gap-y-8 lg:py-16">
         {/* Hero text */}
-        <div className="flex flex-col items-center gap-6 text-center lg:col-start-1 lg:row-start-1">
-          <h1 className="font-display text-4xl font-bold leading-[1.15] sm:text-5xl lg:text-6xl">
+        <div className="flex flex-col items-center gap-3 text-center lg:col-start-1 lg:row-start-1 lg:gap-6">
+          {/* Flavor text */}
+          <p className="text-center text-xs font-bold tracking-[0.2em] text-brand-primary uppercase">
+            Your Crew. Your Game.
+          </p>
+
+          <h1 className="font-display text-3xl leading-[1.15] font-bold sm:text-5xl lg:text-6xl">
             Your Gang.
             <br />
             Your "Friends".
@@ -141,7 +114,7 @@ export function Home() {
             <span className="text-brand-accent">Devour</span> Them.
           </h1>
 
-          <p className="text-base leading-relaxed text-text-muted">
+          <p className="max-w-xl text-sm leading-relaxed text-text-muted sm:text-base">
             Track your scores, play team nights, team up with your squad. Devour your enemies. Kill
             everyone and leave no one alive. Bowling is that serious.
           </p>
@@ -149,25 +122,138 @@ export function Home() {
 
         {/* Hero artwork */}
         <div className="flex items-center justify-center lg:col-start-2 lg:row-start-1 lg:row-span-2">
-          <img
-            src="/images/bowl-lock-hero.webp"
-            alt="Bowl Lock hero artwork"
-            className="h-auto w-full max-w-2xl rounded-3xl object-cover"
-          />
+          <div className="relative w-[92%] max-w-2xl sm:w-full">
+            {/* Decorative background accent */}
+            <div
+              className="absolute inset-0 translate-x-1.5 translate-y-1.5 rounded-3xl bg-brand-accent/30 sm:translate-x-3 sm:translate-y-3"
+              aria-hidden="true"
+            />
+
+            {/* Hero image */}
+            <img
+              src="/images/bowl-lock-hero.webp"
+              alt=""
+              className="relative h-auto w-full rounded-3xl border-2 border-brand-primary/20 object-cover shadow-xl shadow-brand-dark/15"
+            />
+
+            {/* Artwork caption */}
+            <p className="mt-2 text-right text-xs font-bold tracking-[0.2em] text-brand-primary uppercase sm:mt-4">
+              Rivalry never ends.
+            </p>
+          </div>
         </div>
 
         {/* Authentication status and actions */}
-        <div className="mx-auto flex w-full max-w-md flex-col gap-4 text-center lg:col-start-1 lg:row-start-2">
+        <div className="mx-auto flex w-full max-w-md flex-col gap-3 text-center lg:col-start-1 lg:row-start-2">
           <Status />
-
-          {/* Future feature: joining a session with a code */}
-          <p className="text-center text-base font-medium">
-            <span className="cursor-pointer text-slate-700 underline transition hover:text-slate-950">
-              Join with a code
-            </span>
-          </p>
         </div>
       </header>
-    </main>
+
+      {/* Feature band */}
+      <section
+        aria-label="Bowl Lock features"
+        className="mx-auto max-w-7xl border-t border-brand-primary/15 px-5 py-10 sm:px-8 lg:py-12"
+      >
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-3 sm:gap-4">
+          {/* Score tracking */}
+          <div className="flex items-center gap-4 sm:justify-center">
+            <div
+              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-light/50 text-brand-primary"
+              aria-hidden="true"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="h-6 w-6"
+              >
+                <path d="M4 19V5" />
+                <path d="M4 19h17" />
+                <path d="M8 16v-5" />
+                <path d="M13 16V8" />
+                <path d="M18 16V4" />
+              </svg>
+            </div>
+
+            <div>
+              <h2 className="font-display text-base font-semibold text-brand-dark">
+                Track Every Frame
+              </h2>
+              <p className="text-sm text-text-muted">
+                Record frame-by-frame or enter a final score.
+              </p>
+            </div>
+          </div>
+
+          {/* Group sessions */}
+          <div className="flex items-center gap-4 sm:justify-center">
+            <div
+              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-light/50 text-brand-primary"
+              aria-hidden="true"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="h-6 w-6"
+              >
+                <path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="10" cy="7" r="4" />
+                <path d="M20 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </div>
+
+            <div>
+              <h2 className="font-display text-base font-semibold text-brand-dark">
+                Play With Your Crew
+              </h2>
+              <p className="text-sm text-text-muted">
+                Organize bowling sessions, teams, and players.
+              </p>
+            </div>
+          </div>
+
+          {/* Crew history and leaderboards */}
+          <div className="flex items-center gap-4 sm:justify-center">
+            <div
+              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-light/50 text-brand-primary"
+              aria-hidden="true"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="h-6 w-6"
+              >
+                <path d="M8 21h8" />
+                <path d="M12 17v4" />
+                <path d="M7 4H4v2a5 5 0 0 0 5 5" />
+                <path d="M17 4h3v2a5 5 0 0 1-5 5" />
+                <path d="M7 3h10v7a5 5 0 0 1-10 0V3Z" />
+              </svg>
+            </div>
+
+            <div>
+              <h2 className="font-display text-base font-semibold text-brand-dark">
+                Build Your Record
+              </h2>
+              <p className="text-sm text-text-muted">
+                Review crew history, averages, and leaderboards.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
   )
 }
