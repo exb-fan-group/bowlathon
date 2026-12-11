@@ -1,1 +1,95 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Tomorrow:wght@600;700&display=swap');
 @import 'tailwindcss';
+
+@theme {
+  /* Original palette proposal — retained for reference.
+
+  Primary form button:
+  Start: #276FD0
+  End:   #2050A5
+  Border: #4A8DF0
+
+  Secondary landing button:
+  Start: #142239
+  End:   #0D192B
+  Border: #335881
+
+  Label: #F0F6FF
+  */
+
+  /* Brand current version. Just replace for other palettes */
+  --color-brand-primary: #276fd0;
+  --color-brand-primary-hover: #347fe5;
+  --color-brand-accent: #75b8ff;
+
+  /* Page backgrounds */
+  --color-page: #070d19;
+  --color-page-secondary: #0b1424;
+
+  /* Component surfaces */
+  --color-surface: #101d32;
+  --color-surface-raised: #142239;
+  --color-surface-hover: #1b2d47;
+
+  /* Typography */
+  --color-text-heading: #f0f6ff;
+  --color-text-body: #c1cde0;
+  --color-text-muted: #91a4bd;
+
+  /* Borders */
+  --color-border-default: #335881;
+  --color-border-strong: #4a8df0;
+  --color-border-focus: #75b8ff;
+
+  /* Typography */
+  --font-display: 'Tomorrow', system-ui, sans-serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+}
+
+/* gradient tests */
+:root {
+  --gradient-primary: linear-gradient(135deg, #276fd0, #2050a5);
+
+  --gradient-secondary: linear-gradient(135deg, #142239, #0d192b);
+}
+
+/* Fonts can be changed here */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-width: 320px;
+    min-height: 100vh;
+    font-family: var(--font-sans);
+    color: var(--color-text-body);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    color: var(--color-text-heading);
+    font-weight: 700;
+  }
+
+  button,
+  a,
+  input {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible {
+    outline: 2px solid var(--color-border-focus);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    color: var(--color-text-heading);
+    background-color: var(--color-brand-primary);
+  }
+}
