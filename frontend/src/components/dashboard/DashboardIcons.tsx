@@ -28,3 +28,11 @@ export function CrewsIcon() {
 export function SettingsIcon() {
   return <svg {...iconProps}><circle cx="12" cy="12" r="3" /><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.6a7.8 7.8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a7.8 7.8 0 0 1-1.5-.9l-1.7.6-1.4-2.4 1.4-1.1a7.4 7.4 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.6a7.8 7.8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a7.8 7.8 0 0 1 1.5.9l1.7-.6 1.4 2.4-1.4 1.1a7.4 7.4 0 0 1 0 1.8Z" transform="translate(-1 -1)" /></svg>
 }
+
+export function HomeIcon() {
+  return <svg {...iconProps}><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z" /></svg>
+}
+
+export function SessionsIcon() {
+  return <svg {...iconProps}><rect x="6" y="4" width="12" height="17" rx="2" /><path d="M9 4.5h6V3H9zM9 11h6M9 15h6" /></svg>
+}
