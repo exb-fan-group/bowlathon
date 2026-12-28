@@ -45,24 +45,24 @@ const quickAccessItems: PuzzleTileData[] = [
 
 export function Dashboard() {
   return (
-    <section aria-labelledby="dashboard-title" className="mx-auto w-full max-w-5xl lg:max-w-[1400px]">
-      <header className="mb-8 sm:mb-10 lg:mb-12">
-        <p className="text-xs font-bold tracking-[0.2em] text-brand-accent uppercase lg:text-sm">
+    <section aria-labelledby="dashboard-title" className="mx-auto w-full max-w-5xl xl:max-w-[1400px]">
+      <header className="mb-8 sm:mb-10 xl:mb-12">
+        <p className="text-xs font-bold tracking-[0.2em] text-brand-accent uppercase xl:text-sm">
           Player Hub
         </p>
-        <h1 id="dashboard-title" className="mt-2 text-4xl sm:text-5xl lg:text-6xl">
+        <h1 id="dashboard-title" className="mt-2 text-4xl sm:text-5xl xl:text-6xl">
           Dashboard
         </h1>
-        <p className="mt-3 text-base text-text-muted sm:text-lg lg:text-xl">
+        <p className="mt-3 text-base text-text-muted sm:text-lg xl:text-xl">
           Start a session or jump back into play.
         </p>
       </header>
 
-      <div className="mb-3 flex items-center justify-between sm:mb-4 lg:mb-5">
-        <h2 className="text-xs font-bold tracking-[0.18em] text-brand-accent uppercase lg:text-sm">
+      <div className="mb-3 flex items-center justify-between sm:mb-4 xl:mb-5">
+        <h2 className="text-xs font-bold tracking-[0.18em] text-brand-accent uppercase xl:text-sm">
           Quick Access
         </h2>
-        <span className="text-xs font-semibold tracking-[0.16em] text-text-muted lg:text-sm">04 SHORTCUTS</span>
+        <span className="text-xs font-semibold tracking-[0.16em] text-text-muted xl:text-sm">04 SHORTCUTS</span>
       </div>
 
       <PuzzleGrid tiles={quickAccessItems} />
