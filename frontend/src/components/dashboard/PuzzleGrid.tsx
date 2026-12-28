@@ -130,6 +130,7 @@ export function PuzzleGrid({ tiles, className = '' }: PuzzleGridProps) {
   return (
     <div
       className={`relative isolate mx-auto aspect-square w-full max-w-[440px] lg:max-w-[720px] ${className}`}
+      role="group"
       aria-label="Dashboard quick access"
     >
       <svg
