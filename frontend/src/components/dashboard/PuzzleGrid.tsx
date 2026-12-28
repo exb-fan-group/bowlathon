@@ -53,7 +53,7 @@ const mobileTransforms: Record<PuzzlePosition, string> = {
 }
 
 /**
- * Desktop geometry: four 620 × 250 bodies in a 1290 × 550 viewBox.
+ * Desktop geometry: four 620 × 250 bodies in a 1294 × 554 viewBox.
  *
  * The pieces sit 50 units apart. Tabs and sockets extend 32 units toward
  * their neighbors, leaving an intentional 18-unit visual gap.
@@ -185,7 +185,7 @@ function PuzzleArtwork({
 /**
  * Shared responsive grid:
  * - Phones/tablets: square 440 × 440 composition.
- * - Desktop: wide 1290 × 550 composition with a larger, deliberate seam gap.
+ * - Desktop: wide 1294 × 554 composition with a larger, deliberate seam gap.
  */
 export function PuzzleGrid({ tiles, className = '' }: PuzzleGridProps) {
   const [hoveredId, setHoveredId] = useState<string | null>(null)
