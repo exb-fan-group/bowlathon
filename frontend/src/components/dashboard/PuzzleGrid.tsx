@@ -131,7 +131,7 @@ export function PuzzleTile({ tile, onHover, layout }: PuzzleTileProps) {
         <span
           className={`font-display font-bold leading-tight ${
             isDesktop
-              ? 'text-[clamp(1rem,calc(0.75rem+2.18cqh),1.5rem)]'
+              ? 'text-[clamp(1rem,calc(0.75rem_+_2.18cqh),1.5rem)]'
               : 'text-sm sm:text-lg'
           }`}
         >
@@ -140,7 +140,7 @@ export function PuzzleTile({ tile, onHover, layout }: PuzzleTileProps) {
         <span
           className={`max-w-full text-text-muted ${
             isDesktop
-              ? 'mt-[clamp(0.35rem,2.1cqh,0.75rem)] text-[clamp(0.75rem,calc(0.625rem+1.15cqh),1rem)] leading-snug'
+              ? 'mt-[clamp(0.35rem,2.1cqh,0.75rem)] text-[clamp(0.75rem,calc(0.625rem_+_1.15cqh),1rem)] leading-snug'
               : 'mt-1.5 text-[11px] leading-snug sm:mt-2 sm:text-sm'
           }`}
         >
