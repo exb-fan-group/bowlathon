@@ -1,26 +1,44 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react'
 
+type PuzzleShape = 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'
+
 type QuickAccessCardProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> & {
   title: string
   description: string
   icon: ReactNode
   variant?: 'primary' | 'secondary'
-  /**
-   * Rotates the puzzle outline so neighboring cards can interlock visually.
-   * Keep the same card markup and vary only its orientation in the grid.
-   */
-  puzzleOrientation?: 'right' | 'left'
+  /** Selects complementary edges so the four cards interlock as one puzzle. */
+  puzzleShape: PuzzleShape
 }
 
 const variants = {
   primary: {
     fill: '#1b477c',
-    hover: '#22558f',
   },
   secondary: {
     fill: '#142943',
-    hover: '#1b3553',
   },
+}
+
+/**
+ * Each path describes one corner of the 2x2 puzzle:
+ * - top row: outward bottom tabs
+ * - bottom row: matching inward top sockets
+ * - left column: outward right tabs
+ * - right column: matching inward left sockets
+ *
+ * Keep the tab/socket curves identical on opposing edges. That is what makes
+ * neighboring cards fit together instead of placing two tabs face-to-face.
+ */
+const puzzlePaths: Record<PuzzleShape, string> = {
+  'top-left':
+    'M16 2 H304 Q318 2 318 16 V82 C306 82 300 88 300 100 C300 112 306 118 318 118 V220 H256 C256 232 250 238 238 238 C226 238 220 232 220 220 H16 Q2 220 2 206 V16 Q2 2 16 2 Z',
+  'top-right':
+    'M16 2 H304 Q318 2 318 16 V206 Q318 220 304 220 H256 C256 232 250 238 238 238 C226 238 220 232 220 220 H16 Q2 220 2 206 V118 C14 118 20 112 20 100 C20 88 14 82 2 82 V16 Q2 2 16 2 Z',
+  'bottom-left':
+    'M16 2 H220 C220 14 226 20 238 20 C250 20 256 14 256 2 H304 Q318 2 318 16 V82 C306 82 300 88 300 100 C300 112 306 118 318 118 V206 Q318 220 304 220 H16 Q2 220 2 206 V16 Q2 2 16 2 Z',
+  'bottom-right':
+    'M16 2 H220 C220 14 226 20 238 20 C250 20 256 14 256 2 H304 Q318 2 318 16 V206 Q318 220 304 220 H16 Q2 220 2 206 V118 C14 118 20 112 20 100 C20 88 14 82 2 82 V16 Q2 2 16 2 Z',
 }
 
 export function QuickAccessCard({
@@ -28,7 +46,7 @@ export function QuickAccessCard({
   description,
   icon,
   variant = 'secondary',
-  puzzleOrientation = 'right',
+  puzzleShape,
   className = '',
   type = 'button',
   ...buttonProps
@@ -38,18 +56,18 @@ export function QuickAccessCard({
   return (
     <button
       type={type}
-      className={`group relative isolate flex min-h-44 w-full flex-col items-center justify-center overflow-visible px-7 py-8 text-center text-text-heading transition duration-200 ease-out hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-border-focus motion-reduce:transition-none sm:min-h-48 sm:px-8 ${className}`}
+      className={`group relative z-0 isolate flex min-h-44 w-full flex-col items-center justify-center overflow-visible px-3 py-8 text-center text-text-heading transition-[transform,filter] duration-200 ease-out hover:z-20 hover:scale-[1.045] hover:brightness-110 active:scale-[0.97] active:brightness-95 focus-visible:z-20 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-border-focus motion-reduce:transform-none motion-reduce:transition-none sm:min-h-48 sm:px-5 ${className}`}
       {...buttonProps}
     >
-      {/* SVG draws the puzzle silhouette and border without relying on an image asset. */}
+      {/* SVG keeps the silhouette crisp at every responsive card size. */}
       <svg
         aria-hidden="true"
-        viewBox="0 0 320 220"
+        viewBox="0 0 320 240"
         preserveAspectRatio="none"
-        className={`pointer-events-none absolute inset-0 -z-10 h-full w-full transition-colors duration-200 motion-reduce:transition-none ${puzzleOrientation === 'left' ? 'scale-x-[-1]' : ''}`}
+        className="pointer-events-none absolute inset-0 -z-10 h-full w-full overflow-visible"
       >
         <path
-          d="M16 2H304C312 2 318 8 318 16V82C306 82 300 88 300 98C300 108 306 114 318 114V204C318 212 312 218 304 218H190C190 206 184 200 174 200C164 200 158 206 158 218H16C8 218 2 212 2 204V16C2 8 8 2 16 2Z"
+          d={puzzlePaths[puzzleShape]}
           fill={colors.fill}
           stroke="#9acbff"
           strokeWidth="2.5"
@@ -58,12 +76,12 @@ export function QuickAccessCard({
         />
       </svg>
 
-      <span className="mb-3 flex h-11 w-11 items-center justify-center rounded-xl border border-brand-primary/20 bg-[#0b2442]/70 text-brand-accent transition duration-200 group-hover:scale-105 group-hover:bg-[#0b2e55] motion-reduce:transition-none">
+      <span className="mb-3 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-brand-primary/20 bg-[#0b2442]/70 text-brand-accent transition-[transform,background-color] duration-200 group-hover:scale-110 group-hover:bg-[#0b2e55] group-active:scale-95 motion-reduce:transition-none">
         {icon}
       </span>
 
-      <span className="font-display text-lg font-bold leading-tight sm:text-xl">{title}</span>
-      <span className="mt-2 max-w-56 text-sm leading-relaxed text-text-muted sm:text-base">
+      <span className="font-display text-base font-bold leading-tight sm:text-xl">{title}</span>
+      <span className="mt-2 max-w-56 text-xs leading-relaxed text-text-muted sm:text-base">
         {description}
       </span>
     </button>
