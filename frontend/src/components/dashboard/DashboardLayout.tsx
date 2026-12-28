@@ -12,8 +12,8 @@ import { DashboardNavigation } from './DashboardNavigation.tsx'
  */
 export function DashboardLayout() {
   return (
-    <div className="flex min-h-screen flex-col bg-page bg-[url('/images/puzzle-background.svg')] bg-repeat bg-[length:1080px_auto] text-text-body">
-      <main className="mx-auto w-full max-w-7xl flex-1 px-5 py-6 pb-28 sm:px-8 sm:py-8">
+    <div className="flex min-h-dvh flex-col bg-page bg-[url('/images/puzzle-background.svg')] bg-repeat bg-[length:1080px_auto] text-text-body">
+      <main className="mx-auto w-full max-w-7xl flex-1 px-5 py-6 pb-[calc(8.5rem+env(safe-area-inset-bottom))] sm:px-8 sm:py-8 sm:pb-36">
         <Outlet />
       </main>
       <DashboardNavigation />
