@@ -156,8 +156,8 @@ export function PuzzleGrid({ tiles, className = '' }: PuzzleGridProps) {
         <path
           d="M0 0 H400 V400 H0 Z"
           fill="none"
-          stroke="#9acbff"
-          strokeWidth="2"
+          stroke={hoveredId ? "#c0e0ff" : "#9acbff"}
+          strokeWidth={hoveredId ? 2.3 : 2}
           strokeLinejoin="round"
           vectorEffect="non-scaling-stroke"
         />
@@ -169,12 +169,13 @@ export function PuzzleGrid({ tiles, className = '' }: PuzzleGridProps) {
             'M200 200 H272 C272 188 282 182 300 182 C318 182 328 188 328 200 H400',
           ].join(' ')}
           fill="none"
-          stroke="#9acbff"
-          strokeWidth="2"
+          stroke={hoveredId ? "#c0e0ff" : "#9acbff"}
+          strokeWidth={hoveredId ? 2.3 : 2}
           strokeLinejoin="round"
           strokeLinecap="round"
           vectorEffect="non-scaling-stroke"
           className="transition-[stroke,filter] duration-200 motion-reduce:transition-none"
+          style={hoveredId ? { filter: "drop-shadow(0 0 5px rgba(116, 184, 255, 0.3))" } : undefined}
         />
       </svg>
 
