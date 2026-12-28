@@ -45,27 +45,34 @@ const quickAccessItems: PuzzleTileData[] = [
 
 export function Dashboard() {
   return (
-    <section aria-labelledby="dashboard-title" className="mx-auto w-full max-w-5xl xl:max-w-[1400px]">
-      <header className="mb-8 sm:mb-10 xl:mb-12">
+    <section
+      aria-labelledby="dashboard-title"
+      className="mx-auto w-full max-w-5xl xl:flex xl:h-full xl:min-h-0 xl:max-w-[1400px] xl:flex-col"
+    >
+      <header className="mb-8 sm:mb-10 xl:mb-5 xl:flex-none">
         <p className="text-xs font-bold tracking-[0.2em] text-brand-accent uppercase xl:text-sm">
           Player Hub
         </p>
-        <h1 id="dashboard-title" className="mt-2 text-4xl sm:text-5xl xl:text-6xl">
+        <h1 id="dashboard-title" className="mt-2 text-4xl sm:text-5xl xl:text-5xl 2xl:text-6xl">
           Dashboard
         </h1>
-        <p className="mt-3 text-base text-text-muted sm:text-lg xl:text-xl">
+        <p className="mt-3 text-base text-text-muted sm:text-lg xl:mt-2 xl:text-xl">
           Start a session or jump back into play.
         </p>
       </header>
 
-      <div className="mb-3 flex items-center justify-between sm:mb-4 xl:mb-5">
+      <div className="mb-3 flex items-center justify-between sm:mb-4 xl:mb-3 xl:flex-none">
         <h2 className="text-xs font-bold tracking-[0.18em] text-brand-accent uppercase xl:text-sm">
           Quick Access
         </h2>
-        <span className="text-xs font-semibold tracking-[0.16em] text-text-muted xl:text-sm">04 SHORTCUTS</span>
+        <span className="text-xs font-semibold tracking-[0.16em] text-text-muted xl:text-sm">
+          04 SHORTCUTS
+        </span>
       </div>
 
-      <PuzzleGrid tiles={quickAccessItems} />
+      <div className="xl:min-h-0 xl:flex-1">
+        <PuzzleGrid tiles={quickAccessItems} />
+      </div>
     </section>
   )
 }
