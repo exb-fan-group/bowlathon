@@ -18,6 +18,7 @@ export type PuzzleTileData = {
 type PuzzleTileProps = {
   tile: PuzzleTileData
   onHover: (id: string | null) => void
+  layout: 'mobile' | 'desktop'
 }
 
 const tileFills: Record<PuzzleVariant, string> = {
@@ -54,18 +55,7 @@ const mobileTransforms: Record<PuzzlePosition, string> = {
 
 /**
  * Desktop geometry: four 620 × 250 bodies in a 1294 × 554 viewBox.
- *
- * The pieces sit 50 units apart. Tabs and sockets extend 32 units toward
- * their neighbors, leaving an intentional 18-unit visual gap.
- *
- * Complementary shared edges:
- * - TL right tab ↔ TR left socket
- * - TL bottom tab ↔ BL top socket
- * - TR bottom socket ↔ BR top tab
- * - BL right socket ↔ BR left tab
- *
- * Every edge is authored in the same SVG coordinate system. The paired
- * curves use the same 32-unit depth and 64-unit span, mirrored by direction.
+ * Shared edges use complementary curves with an 18-unit visual gap.
  */
 const desktopPaths: Record<PuzzlePosition, string> = {
   'top-left':
@@ -93,13 +83,16 @@ const mobileContentBounds: Record<PuzzlePosition, string> = {
 }
 
 const desktopContentBounds: Record<PuzzlePosition, string> = {
-  'top-left': 'xl:left-[0.15%] xl:top-[0.36%]',
-  'top-right': 'xl:left-[51.93%] xl:top-[0.36%]',
-  'bottom-left': 'xl:left-[0.15%] xl:top-[54.51%]',
-  'bottom-right': 'xl:left-[51.93%] xl:top-[54.51%]',
+  'top-left': 'left-[0.15%] top-[0.36%]',
+  'top-right': 'left-[51.93%] top-[0.36%]',
+  'bottom-left': 'left-[0.15%] top-[54.51%]',
+  'bottom-right': 'left-[51.93%] top-[54.51%]',
 }
 
-export function PuzzleTile({ tile, onHover }: PuzzleTileProps) {
+export function PuzzleTile({ tile, onHover, layout }: PuzzleTileProps) {
+  const isDesktop = layout === 'desktop'
+  const position = isDesktop ? desktopContentBounds[tile.position] : mobileContentBounds[tile.position]
+
   return (
     <button
       type="button"
@@ -109,16 +102,48 @@ export function PuzzleTile({ tile, onHover }: PuzzleTileProps) {
       onPointerLeave={() => onHover(null)}
       onFocus={() => onHover(tile.id)}
       onBlur={() => onHover(null)}
-      className={`group absolute z-10 flex h-[45.45%] w-[45.45%] items-center justify-center bg-transparent px-3 text-center text-text-heading outline-none xl:h-[45.13%] xl:w-[47.91%] xl:px-5 ${mobileContentBounds[tile.position]} ${desktopContentBounds[tile.position]}`}
+      className={`group absolute z-10 flex items-center justify-center bg-transparent px-3 text-center text-text-heading outline-none ${position} ${
+        isDesktop
+          ? 'h-[45.13%] w-[47.91%] px-5'
+          : 'h-[45.45%] w-[45.45%]'
+      }`}
     >
-      <span className="flex w-full max-w-[82%] flex-col items-center justify-center transition-transform duration-200 group-hover:-translate-y-0.5 group-active:scale-[0.98] motion-reduce:transform-none motion-reduce:transition-none xl:max-w-[78%] xl:group-hover:-translate-y-1">
-        <span className="mb-2 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-brand-primary/20 bg-[#0b2442]/75 text-brand-accent transition-[transform,background-color] duration-200 group-hover:scale-105 group-hover:bg-[#0b2e55] group-active:scale-95 sm:mb-3 sm:h-11 sm:w-11 xl:mb-4 xl:h-14 xl:w-14 motion-reduce:transition-none">
-          <span className="h-5 w-5 sm:h-6 sm:w-6 xl:h-7 xl:w-7">{tile.icon}</span>
+      <span
+        className={`flex w-full flex-col items-center justify-center transition-transform duration-200 group-hover:-translate-y-0.5 group-active:scale-[0.98] motion-reduce:transform-none motion-reduce:transition-none ${
+          isDesktop
+            ? 'max-w-[78%] group-hover:-translate-y-1'
+            : 'max-w-[82%] sm:max-w-[82%]'
+        }`}
+      >
+        <span
+          className={`flex shrink-0 items-center justify-center rounded-xl border border-brand-primary/20 bg-[#0b2442]/75 text-brand-accent transition-[transform,background-color] duration-200 group-hover:scale-105 group-hover:bg-[#0b2e55] group-active:scale-95 motion-reduce:transition-none ${
+            isDesktop
+              ? 'mb-[clamp(0.5rem,2.9cqh,1rem)] h-[clamp(2.25rem,7cqh,3.5rem)] w-[clamp(2.25rem,7cqh,3.5rem)]'
+              : 'mb-2 h-9 w-9 sm:mb-3 sm:h-11 sm:w-11'
+          }`}
+        >
+          <span
+            className={isDesktop ? 'h-[clamp(1.1rem,3.5cqh,1.75rem)] w-[clamp(1.1rem,3.5cqh,1.75rem)]' : 'h-5 w-5 sm:h-6 sm:w-6'}
+          >
+            {tile.icon}
+          </span>
         </span>
-        <span className="font-display text-sm font-bold leading-tight sm:text-lg xl:text-2xl">
+        <span
+          className={`font-display font-bold leading-tight ${
+            isDesktop
+              ? 'text-[clamp(1rem,calc(0.75rem+2.18cqh),1.5rem)]'
+              : 'text-sm sm:text-lg'
+          }`}
+        >
           {tile.title}
         </span>
-        <span className="mt-1.5 max-w-full text-[11px] leading-snug text-text-muted sm:mt-2 sm:text-sm xl:mt-3 xl:text-base">
+        <span
+          className={`max-w-full text-text-muted ${
+            isDesktop
+              ? 'mt-[clamp(0.35rem,2.1cqh,0.75rem)] text-[clamp(0.75rem,calc(0.625rem+1.15cqh),1rem)] leading-snug'
+              : 'mt-1.5 text-[11px] leading-snug sm:mt-2 sm:text-sm'
+          }`}
+        >
           {tile.description}
         </span>
       </span>
@@ -183,16 +208,18 @@ function PuzzleArtwork({
 }
 
 /**
- * Shared responsive grid:
- * - Phones/tablets: square 440 × 440 composition.
- * - Desktop: wide 1294 × 554 composition with a larger, deliberate seam gap.
+ * Responsive puzzle grid:
+ * - Phones/tablets retain the square 440 × 440 composition.
+ * - Desktop gets a height-aware stage. Its inner canvas is capped by both
+ *   available width and height, preserving the SVG's 1294:554 aspect ratio.
  */
 export function PuzzleGrid({ tiles, className = '' }: PuzzleGridProps) {
   const [hoveredId, setHoveredId] = useState<string | null>(null)
 
   return (
     <div
-      className={`relative isolate mx-auto aspect-square w-full max-w-[440px] xl:aspect-[1294/554] xl:max-w-[1280px] ${className}`}
+      className={`relative isolate mx-auto aspect-square w-full max-w-[440px] xl:flex xl:h-full xl:w-full xl:max-w-none xl:items-center xl:justify-center ${className}`}
+      style={{ containerType: 'size' }}
       role="group"
       aria-label="Dashboard quick access"
     >
@@ -204,8 +231,18 @@ export function PuzzleGrid({ tiles, className = '' }: PuzzleGridProps) {
           transforms={mobileTransforms}
           viewBox="0 0 440 440"
         />
+        {tiles.map((tile) => (
+          <PuzzleTile key={tile.id} tile={tile} onHover={setHoveredId} layout="mobile" />
+        ))}
       </div>
-      <div className="absolute inset-0 hidden xl:block">
+
+      <div
+        className="relative hidden max-h-full max-w-full xl:block"
+        style={{
+          width: 'min(100%, 1280px, 233.57cqh)',
+          aspectRatio: '1294 / 554',
+        }}
+      >
         <PuzzleArtwork
           tiles={tiles}
           hoveredId={hoveredId}
@@ -213,10 +250,10 @@ export function PuzzleGrid({ tiles, className = '' }: PuzzleGridProps) {
           transforms={desktopTransforms}
           viewBox="0 0 1294 554"
         />
+        {tiles.map((tile) => (
+          <PuzzleTile key={tile.id} tile={tile} onHover={setHoveredId} layout="desktop" />
+        ))}
       </div>
-      {tiles.map((tile) => (
-        <PuzzleTile key={tile.id} tile={tile} onHover={setHoveredId} />
-      ))}
     </div>
   )
 }
