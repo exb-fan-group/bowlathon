@@ -46,7 +46,7 @@ const quickAccessItems: PuzzleTileData[] = [
 export function Dashboard() {
   return (
     <section aria-labelledby="dashboard-title" className="mx-auto w-full max-w-5xl">
-      <header className="mb-10">
+      <header className="mb-8 sm:mb-10">
         <p className="text-xs font-bold tracking-[0.2em] text-brand-accent uppercase">
           Player Hub
         </p>
@@ -58,7 +58,7 @@ export function Dashboard() {
         </p>
       </header>
 
-      <div className="mb-4 flex items-center justify-between">
+      <div className="mb-3 flex items-center justify-between sm:mb-4">
         <h2 className="text-xs font-bold tracking-[0.18em] text-brand-accent uppercase">
           Quick Access
         </h2>
