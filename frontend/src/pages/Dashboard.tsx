@@ -1,39 +1,45 @@
-import { QuickAccessCard } from '../components/dashboard/QuickAccessCard.tsx'
+import { PuzzleGrid } from '../components/dashboard/PuzzleGrid.tsx'
 import {
   CrewsIcon,
   JoinIcon,
   PlusIcon,
   SettingsIcon,
 } from '../components/dashboard/DashboardIcons.tsx'
+import type { PuzzleTileData } from '../components/dashboard/PuzzleGrid.tsx'
 
-const quickAccessItems = [
+const quickAccessItems: PuzzleTileData[] = [
   {
+    id: 'create-session',
     title: 'Create Session',
     description: 'Host a new game.',
     icon: <PlusIcon />,
-    variant: 'primary' as const,
-    puzzleShape: 'top-left' as const,
+    position: 'top-left',
+    variant: 'primary',
+    // TODO(backend): Connect to the create-session flow when its API contract is ready.
   },
   {
+    id: 'join-session',
     title: 'Join Session',
     description: 'Enter a join code.',
     icon: <JoinIcon />,
-    variant: 'secondary' as const,
-    puzzleShape: 'top-right' as const,
+    position: 'top-right',
+    // TODO(backend): Connect to the join-session flow when its API contract is ready.
   },
   {
+    id: 'crews',
     title: 'Crews',
     description: 'Find your crew.',
     icon: <CrewsIcon />,
-    variant: 'secondary' as const,
-    puzzleShape: 'bottom-left' as const,
+    position: 'bottom-left',
+    // TODO(backend): Load the player's crews when the crew endpoints are available.
   },
   {
+    id: 'account',
     title: 'Account',
     description: 'Manage settings.',
     icon: <SettingsIcon />,
-    variant: 'secondary' as const,
-    puzzleShape: 'bottom-right' as const,
+    position: 'bottom-right',
+    // TODO(backend): Connect to the account/profile screen when its route is available.
   },
 ]
 
@@ -59,20 +65,7 @@ export function Dashboard() {
         <span className="text-xs font-semibold tracking-[0.16em] text-text-muted">04</span>
       </div>
 
-      {/* UI-first shortcuts. Wire these to real flows when their routes/API contracts exist. */}
-      <div className="grid grid-cols-2 gap-0">
-        {quickAccessItems.map((item) => (
-          <QuickAccessCard
-            key={item.title}
-            title={item.title}
-            description={item.description}
-            icon={<span className="h-6 w-6">{item.icon}</span>}
-            variant={item.variant}
-            puzzleShape={item.puzzleShape}
-            aria-label={`${item.title}: ${item.description}`}
-          />
-        ))}
-      </div>
+      <PuzzleGrid tiles={quickAccessItems} />
     </section>
   )
 }
