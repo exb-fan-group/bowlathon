@@ -20,49 +20,6 @@ type PuzzleTileProps = {
   onHover: (id: string | null) => void
 }
 
-/**
- * One shared 400 × 400 coordinate system describes the entire 2 × 2 puzzle.
- * Every neighboring edge uses the same physical curve in reverse traversal:
- *
- * TL right tab  ↔ TR left socket
- * TL bottom tab ↔ BL top socket
- * TR bottom socket ↔ BR top tab
- * BL right socket ↔ BR left tab
- *
- * Tile paths are fill-only. The perimeter and all four shared seams are
- * stroked exactly once by the overlay paths below, avoiding doubled borders.
- */
-const tilePaths: Record<PuzzlePosition, string> = {
-  'top-left': [
-    'M0 0 H200 V72',
-    'C212 72 218 82 218 100 C218 118 212 128 200 128',
-    'V200 H128',
-    'C128 212 118 218 100 218 C82 218 72 212 72 200',
-    'H0 Z',
-  ].join(' '),
-  'top-right': [
-    'M200 0 H400 V200 H328',
-    'C328 188 318 182 300 182 C282 182 272 188 272 200',
-    'H200 V128',
-    'C212 128 218 118 218 100 C218 82 212 72 200 72',
-    'V0 Z',
-  ].join(' '),
-  'bottom-left': [
-    'M0 200 H72',
-    'C72 212 82 218 100 218 C118 218 128 212 128 200',
-    'H200 V272',
-    'C188 272 182 282 182 300 C182 318 188 328 200 328',
-    'V400 H0 Z',
-  ].join(' '),
-  'bottom-right': [
-    'M200 200 H272',
-    'C272 188 282 182 300 182 C318 182 328 188 328 200',
-    'H400 V400 H200 V328',
-    'C188 328 182 318 182 300 C182 282 188 272 200 272',
-    'V200 Z',
-  ].join(' '),
-}
-
 const tileFills: Record<PuzzleVariant, string> = {
   primary: '#1b477c',
   secondary: '#142943',
@@ -73,16 +30,64 @@ const tileHoverFills: Record<PuzzleVariant, string> = {
   secondary: '#1b3655',
 }
 
-const tileBounds: Record<PuzzlePosition, string> = {
-  'top-left': 'left-0 top-0',
-  'top-right': 'left-1/2 top-0',
-  'bottom-left': 'left-0 top-1/2',
-  'bottom-right': 'left-1/2 top-1/2',
+/**
+ * Each piece uses the same local 200 × 200 coordinate system.
+ *
+ * The pieces are placed 220 units apart in a 440 × 440 SVG. Their 18-unit
+ * tabs and sockets therefore face one another with a visible 20-unit gutter.
+ * This keeps the puzzle silhouette readable instead of making the pieces
+ * appear fused together. Every tab/socket pair uses the same curve mirrored
+ * across the shared seam.
+ */
+const tilePaths: Record<PuzzlePosition, string> = {
+  'top-left': [
+    'M0 0 H200 V72',
+    'C212 72 218 82 218 100 C218 118 212 128 200 128',
+    'V200 H128',
+    'C128 212 118 218 100 218 C82 218 72 212 72 200',
+    'H0 Z',
+  ].join(' '),
+
+  'top-right': [
+    'M0 0 H200 V200 H128',
+    'C128 182 118 182 100 182 C82 182 72 182 72 200',
+    'H0 V128',
+    'C18 128 18 118 18 100 C18 82 18 72 0 72',
+    'V0 Z',
+  ].join(' '),
+
+  'bottom-left': [
+    'M0 0 H72',
+    'C72 18 82 18 100 18 C118 18 128 18 128 0',
+    'H200 V72',
+    'C182 72 182 82 182 100 C182 118 182 128 200 128',
+    'V200 H0 Z',
+  ].join(' '),
+
+  'bottom-right': [
+    'M0 0 H72',
+    'C72 -18 82 -18 100 -18 C118 -18 128 -18 128 0',
+    'H200 V200 H0 V128',
+    'C-18 128 -18 118 -18 100 C-18 82 -18 72 0 72',
+    'V0 Z',
+  ].join(' '),
+}
+
+const tileTransforms: Record<PuzzlePosition, string> = {
+  'top-left': 'translate(10 10)',
+  'top-right': 'translate(230 10)',
+  'bottom-left': 'translate(10 230)',
+  'bottom-right': 'translate(230 230)',
+}
+
+const contentBounds: Record<PuzzlePosition, string> = {
+  'top-left': 'left-[2.27%] top-[2.27%]',
+  'top-right': 'left-[52.27%] top-[2.27%]',
+  'bottom-left': 'left-[2.27%] top-[52.27%]',
+  'bottom-right': 'left-[52.27%] top-[52.27%]',
 }
 
 export function PuzzleTile({ tile, onHover }: PuzzleTileProps) {
-  const variant = tile.variant ?? 'secondary'
-
   return (
     <button
       type="button"
@@ -92,10 +97,10 @@ export function PuzzleTile({ tile, onHover }: PuzzleTileProps) {
       onPointerLeave={() => onHover(null)}
       onFocus={() => onHover(tile.id)}
       onBlur={() => onHover(null)}
-      className={`group absolute z-10 flex h-1/2 w-1/2 items-center justify-center bg-transparent text-center text-text-heading outline-none ${tileBounds[tile.position]}`}
+      className={`group absolute z-10 flex h-[45.45%] w-[45.45%] items-center justify-center bg-transparent px-3 text-center text-text-heading outline-none ${contentBounds[tile.position]}`}
     >
-      <span className="flex w-full max-w-[76%] -translate-y-0 flex-col items-center justify-center transition-transform duration-200 group-hover:-translate-y-0.5 group-active:scale-[0.98] motion-reduce:transform-none motion-reduce:transition-none">
-        <span className="mb-2.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-brand-primary/20 bg-[#0b2442]/75 text-brand-accent transition-[transform,background-color] duration-200 group-hover:scale-105 group-hover:bg-[#0b2e55] group-active:scale-95 sm:mb-3 sm:h-11 sm:w-11 motion-reduce:transition-none">
+      <span className="flex w-full max-w-[82%] flex-col items-center justify-center transition-transform duration-200 group-hover:-translate-y-0.5 group-active:scale-[0.98] motion-reduce:transform-none motion-reduce:transition-none">
+        <span className="mb-2 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-brand-primary/20 bg-[#0b2442]/75 text-brand-accent transition-[transform,background-color] duration-200 group-hover:scale-105 group-hover:bg-[#0b2e55] group-active:scale-95 sm:mb-3 sm:h-11 sm:w-11 motion-reduce:transition-none">
           <span className="h-5 w-5 sm:h-6 sm:w-6">{tile.icon}</span>
         </span>
         <span className="font-display text-sm font-bold leading-tight sm:text-lg lg:text-xl">
@@ -115,29 +120,28 @@ type PuzzleGridProps = {
 }
 
 /**
- * Responsive, accessible 2 × 2 jigsaw grid.
- *
- * The SVG owns all geometry; HTML buttons are transparent interaction/content
- * layers. Hover effects brighten/glow the matching SVG fill without scaling
- * the silhouette, so shared seams remain registered at every viewport size.
+ * One SVG owns all four pieces and their spacing. Each piece is a separate
+ * filled/stroked path, so its light-blue outline remains visible around the
+ * tabs and sockets. The SVG viewBox includes the full protrusion extents.
  */
 export function PuzzleGrid({ tiles, className = '' }: PuzzleGridProps) {
   const [hoveredId, setHoveredId] = useState<string | null>(null)
 
   return (
     <div
-      className={`relative isolate mx-auto w-full aspect-[8/9] lg:aspect-[15/8] ${className}`}
+      className={`relative isolate mx-auto aspect-square w-full max-w-[440px] lg:max-w-[720px] ${className}`}
       aria-label="Dashboard quick access"
     >
       <svg
         aria-hidden="true"
-        viewBox="0 0 400 400"
+        viewBox="0 0 440 440"
         preserveAspectRatio="none"
-        className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
+        className="pointer-events-none absolute inset-0 h-full w-full"
       >
         {(Object.keys(tilePaths) as PuzzlePosition[]).map((position) => {
           const tile = tiles.find((item) => item.position === position)
           if (!tile) return null
+
           const variant = tile.variant ?? 'secondary'
           const isHovered = hoveredId === tile.id
 
@@ -145,46 +149,26 @@ export function PuzzleGrid({ tiles, className = '' }: PuzzleGridProps) {
             <path
               key={position}
               d={tilePaths[position]}
+              transform={tileTransforms[position]}
               fill={isHovered ? tileHoverFills[variant] : tileFills[variant]}
-              className="transition-[fill,filter] duration-200 ease-out motion-reduce:transition-none"
-              style={isHovered ? { filter: 'drop-shadow(0 0 7px rgba(116, 184, 255, 0.34))' } : undefined}
+              stroke={isHovered ? '#c0e0ff' : '#9acbff'}
+              strokeWidth={isHovered ? 2.8 : 2.2}
+              strokeLinejoin="round"
+              strokeLinecap="round"
+              vectorEffect="non-scaling-stroke"
+              className="transition-[fill,stroke,filter] duration-200 ease-out motion-reduce:transition-none"
+              style={
+                isHovered
+                  ? { filter: 'drop-shadow(0 0 7px rgba(116, 184, 255, 0.34))' }
+                  : undefined
+              }
             />
           )
         })}
-
-        {/* Single-stroke perimeter and internal seams. */}
-        <path
-          d="M0 0 H400 V400 H0 Z"
-          fill="none"
-          stroke={hoveredId ? "#c0e0ff" : "#9acbff"}
-          strokeWidth={hoveredId ? 2.3 : 2}
-          strokeLinejoin="round"
-          vectorEffect="non-scaling-stroke"
-        />
-        <path
-          d={[
-            'M200 0 V72 C212 72 218 82 218 100 C218 118 212 128 200 128 V200',
-            'M200 200 V272 C188 272 182 282 182 300 C182 318 188 328 200 328 V400',
-            'M0 200 H72 C72 212 82 218 100 218 C118 218 128 212 128 200 H200',
-            'M200 200 H272 C272 188 282 182 300 182 C318 182 328 188 328 200 H400',
-          ].join(' ')}
-          fill="none"
-          stroke={hoveredId ? "#c0e0ff" : "#9acbff"}
-          strokeWidth={hoveredId ? 2.3 : 2}
-          strokeLinejoin="round"
-          strokeLinecap="round"
-          vectorEffect="non-scaling-stroke"
-          className="transition-[stroke,filter] duration-200 motion-reduce:transition-none"
-          style={hoveredId ? { filter: "drop-shadow(0 0 5px rgba(116, 184, 255, 0.3))" } : undefined}
-        />
       </svg>
 
       {tiles.map((tile) => (
-        <PuzzleTile
-          key={tile.id}
-          tile={tile}
-          onHover={setHoveredId}
-        />
+        <PuzzleTile key={tile.id} tile={tile} onHover={setHoveredId} />
       ))}
     </div>
   )
