@@ -75,10 +75,10 @@ const mobileContentBounds: Record<PuzzlePosition, string> = {
 }
 
 const desktopContentBounds: Record<PuzzlePosition, string> = {
-  'top-left': 'lg:left-[1.25%] lg:top-[2.27%]',
-  'top-right': 'lg:left-[51.25%] lg:top-[2.27%]',
-  'bottom-left': 'lg:left-[1.25%] lg:top-[52.27%]',
-  'bottom-right': 'lg:left-[51.25%] lg:top-[52.27%]',
+  'top-left': 'xl:left-[1.25%] xl:top-[2.27%]',
+  'top-right': 'xl:left-[51.25%] xl:top-[2.27%]',
+  'bottom-left': 'xl:left-[1.25%] xl:top-[52.27%]',
+  'bottom-right': 'xl:left-[51.25%] xl:top-[52.27%]',
 }
 
 export function PuzzleTile({ tile, onHover }: PuzzleTileProps) {
@@ -91,16 +91,16 @@ export function PuzzleTile({ tile, onHover }: PuzzleTileProps) {
       onPointerLeave={() => onHover(null)}
       onFocus={() => onHover(tile.id)}
       onBlur={() => onHover(null)}
-      className={`group absolute z-10 flex h-[45.45%] w-[45.45%] items-center justify-center bg-transparent px-3 text-center text-text-heading outline-none lg:h-[45.45%] lg:w-[47.5%] lg:px-5 ${mobileContentBounds[tile.position]} ${desktopContentBounds[tile.position]}`}
+      className={`group absolute z-10 flex h-[45.45%] w-[45.45%] items-center justify-center bg-transparent px-3 text-center text-text-heading outline-none xl:h-[45.45%] xl:w-[47.5%] xl:px-5 ${mobileContentBounds[tile.position]} ${desktopContentBounds[tile.position]}`}
     >
-      <span className="flex w-full max-w-[82%] flex-col items-center justify-center transition-transform duration-200 group-hover:-translate-y-0.5 group-active:scale-[0.98] motion-reduce:transform-none motion-reduce:transition-none lg:max-w-[76%] lg:group-hover:-translate-y-1">
-        <span className="mb-2 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-brand-primary/20 bg-[#0b2442]/75 text-brand-accent transition-[transform,background-color] duration-200 group-hover:scale-105 group-hover:bg-[#0b2e55] group-active:scale-95 sm:mb-3 sm:h-11 sm:w-11 lg:mb-4 lg:h-14 lg:w-14 motion-reduce:transition-none">
-          <span className="h-5 w-5 sm:h-6 sm:w-6 lg:h-7 lg:w-7">{tile.icon}</span>
+      <span className="flex w-full max-w-[82%] flex-col items-center justify-center transition-transform duration-200 group-hover:-translate-y-0.5 group-active:scale-[0.98] motion-reduce:transform-none motion-reduce:transition-none xl:max-w-[76%] xl:group-hover:-translate-y-1">
+        <span className="mb-2 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-brand-primary/20 bg-[#0b2442]/75 text-brand-accent transition-[transform,background-color] duration-200 group-hover:scale-105 group-hover:bg-[#0b2e55] group-active:scale-95 sm:mb-3 sm:h-11 sm:w-11 xl:mb-4 xl:h-14 xl:w-14 motion-reduce:transition-none">
+          <span className="h-5 w-5 sm:h-6 sm:w-6 xl:h-7 xl:w-7">{tile.icon}</span>
         </span>
-        <span className="font-display text-sm font-bold leading-tight sm:text-lg lg:text-2xl">
+        <span className="font-display text-sm font-bold leading-tight sm:text-lg xl:text-2xl">
           {tile.title}
         </span>
-        <span className="mt-1.5 max-w-full text-[11px] leading-snug text-text-muted sm:mt-2 sm:text-sm lg:mt-3 lg:text-base">
+        <span className="mt-1.5 max-w-full text-[11px] leading-snug text-text-muted sm:mt-2 sm:text-sm xl:mt-3 xl:text-base">
           {tile.description}
         </span>
       </span>
@@ -159,14 +159,14 @@ export function PuzzleGrid({ tiles, className = '' }: PuzzleGridProps) {
 
   return (
     <div
-      className={`relative isolate mx-auto aspect-square w-full max-w-[440px] lg:aspect-[800/440] lg:max-w-[1040px] ${className}`}
+      className={`relative isolate mx-auto aspect-square w-full max-w-[440px] xl:aspect-[800/440] xl:max-w-[1040px] ${className}`}
       role="group"
       aria-label="Dashboard quick access"
     >
-      <div className="absolute inset-0 lg:hidden">
+      <div className="absolute inset-0 xl:hidden">
         <PuzzleArtwork tiles={tiles} hoveredId={hoveredId} paths={mobilePaths} transforms={mobileTransforms} viewBox="0 0 440 440" />
       </div>
-      <div className="absolute inset-0 hidden lg:block">
+      <div className="absolute inset-0 hidden xl:block">
         <PuzzleArtwork tiles={tiles} hoveredId={hoveredId} paths={desktopPaths} transforms={desktopTransforms} viewBox="0 0 800 440" />
       </div>
       {tiles.map((tile) => (
