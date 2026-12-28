@@ -28,8 +28,8 @@ export function TextInput({ label, hint, error, id, className = '', ...props }: 
         id={inputId}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy}
-        className={`w-full rounded-lg border bg-surface px-4 py-3 text-text-heading placeholder:text-text-muted transition duration-200 focus:border-border-focus focus:outline-none focus:ring-2 focus:ring-brand-primary/30 ${
-          error ? 'border-red-400' : 'border-border-default'
+        className={`min-h-12 w-full rounded-control border bg-surface px-4 text-base text-text-heading placeholder:text-text-muted transition duration-200 focus:border-border-focus focus:outline-none focus:ring-2 focus:ring-brand-primary/30 ${
+          error ? 'border-red-400' : 'border-border-control'
         } ${className}`}
         {...props}
       />

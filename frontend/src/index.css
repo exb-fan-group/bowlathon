@@ -2,31 +2,17 @@
 @import 'tailwindcss';
 
 @theme {
-  /* Original palette proposal — retained for reference.
-
-  Primary form button:
-  Start: #276FD0
-  End:   #2050A5
-  Border: #4A8DF0
-
-  Secondary landing button:
-  Start: #142239
-  End:   #0D192B
-  Border: #335881
-
-  Label: #F0F6FF
-  */
-
-  /* Brand current version. Just replace for other palettes */
-  --color-brand-primary: #276fd0;
-  --color-brand-primary-hover: #347fe5;
-  --color-brand-accent: #75b8ff;
+  /* Brand */
+  --color-brand-primary: #2460bb;
+  --color-brand-primary-hover: #276fd0;
+  --color-brand-accent: #8ec6ff;
 
   /* Page backgrounds */
-  --color-page: #070d19;
-  --color-page-secondary: #0b1424;
+  --color-page: #070b14;
+  --color-page-secondary: #0a1426;
 
-  /* Component surfaces */
+  /* Component surfaces. Flat on purpose: only headings use a gradient. */
+  --color-panel: #0f1a2f;
   --color-surface: #101d32;
   --color-surface-raised: #142239;
   --color-surface-hover: #1b2d47;
@@ -34,23 +20,38 @@
   /* Typography */
   --color-text-heading: #f0f6ff;
   --color-text-body: #c1cde0;
-  --color-text-muted: #91a4bd;
+  --color-text-muted: #abbfdb;
 
   /* Borders */
+  --color-border-subtle: #294063;
   --color-border-default: #335881;
+  --color-border-control: #4a79ad;
   --color-border-strong: #4a8df0;
   --color-border-focus: #75b8ff;
+
+  /* Buttons and inputs */
+  --radius-control: 0.625rem;
 
   /* Typography */
   --font-display: 'Tomorrow', system-ui, sans-serif;
   --font-sans: 'Inter', system-ui, sans-serif;
 }
 
-/* gradient tests */
-:root {
-  --gradient-primary: linear-gradient(135deg, #276fd0, #2050a5);
+/* Heading text gradients from Figma. The padding stops descenders from being clipped. */
+@utility heading-gradient {
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+  background-image: linear-gradient(to bottom, #f5faff, #92c6fe);
+  background-clip: text;
+  color: transparent;
 
-  --gradient-secondary: linear-gradient(135deg, #142239, #0d192b);
+  @media (forced-colors: active) {
+    color: CanvasText;
+  }
+}
+
+@utility heading-gradient-accent {
+  background-image: linear-gradient(to right, #9cdfff, #588dff);
 }
 
 /* Fonts can be changed here */

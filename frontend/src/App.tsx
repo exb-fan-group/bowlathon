@@ -1,11 +1,13 @@
 import { Outlet, Route, Routes } from 'react-router'
 import { Navbar } from './components/Navbar.tsx'
+import { PageBackground } from './components/PageBackground.tsx'
 import { AuthPage } from './pages/AuthPage.tsx'
 import { Home } from './pages/Home.tsx'
 
 function AppLayout() {
   return (
-    <div className="min-h-screen bg-page bg-[url('/images/puzzle-background.svg')] bg-repeat bg-[length:1080px_auto] text-text-body">
+    <div className="relative isolate min-h-screen bg-page text-text-body">
+      <PageBackground />
       <Navbar />
       <main>
         <Outlet />
