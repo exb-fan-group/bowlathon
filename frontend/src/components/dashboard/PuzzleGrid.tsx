@@ -79,10 +79,10 @@ const desktopPaths: Record<PuzzlePosition, string> = {
 }
 
 const desktopTransforms: Record<PuzzlePosition, string> = {
-  'top-left': 'translate(0 0)',
-  'top-right': 'translate(670 0)',
-  'bottom-left': 'translate(0 300)',
-  'bottom-right': 'translate(670 300)',
+  'top-left': 'translate(2 2)',
+  'top-right': 'translate(672 2)',
+  'bottom-left': 'translate(2 302)',
+  'bottom-right': 'translate(672 302)',
 }
 
 const mobileContentBounds: Record<PuzzlePosition, string> = {
@@ -93,10 +93,10 @@ const mobileContentBounds: Record<PuzzlePosition, string> = {
 }
 
 const desktopContentBounds: Record<PuzzlePosition, string> = {
-  'top-left': 'xl:left-0 xl:top-0',
-  'top-right': 'xl:left-[51.94%] xl:top-0',
-  'bottom-left': 'xl:left-0 xl:top-[54.55%]',
-  'bottom-right': 'xl:left-[51.94%] xl:top-[54.55%]',
+  'top-left': 'xl:left-[0.15%] xl:top-[0.36%]',
+  'top-right': 'xl:left-[51.93%] xl:top-[0.36%]',
+  'bottom-left': 'xl:left-[0.15%] xl:top-[54.51%]',
+  'bottom-right': 'xl:left-[51.93%] xl:top-[54.51%]',
 }
 
 export function PuzzleTile({ tile, onHover }: PuzzleTileProps) {
@@ -109,7 +109,7 @@ export function PuzzleTile({ tile, onHover }: PuzzleTileProps) {
       onPointerLeave={() => onHover(null)}
       onFocus={() => onHover(tile.id)}
       onBlur={() => onHover(null)}
-      className={`group absolute z-10 flex h-[45.45%] w-[45.45%] items-center justify-center bg-transparent px-3 text-center text-text-heading outline-none xl:h-[45.45%] xl:w-[48.06%] xl:px-5 ${mobileContentBounds[tile.position]} ${desktopContentBounds[tile.position]}`}
+      className={`group absolute z-10 flex h-[45.45%] w-[45.45%] items-center justify-center bg-transparent px-3 text-center text-text-heading outline-none xl:h-[45.13%] xl:w-[47.91%] xl:px-5 ${mobileContentBounds[tile.position]} ${desktopContentBounds[tile.position]}`}
     >
       <span className="flex w-full max-w-[82%] flex-col items-center justify-center transition-transform duration-200 group-hover:-translate-y-0.5 group-active:scale-[0.98] motion-reduce:transform-none motion-reduce:transition-none xl:max-w-[78%] xl:group-hover:-translate-y-1">
         <span className="mb-2 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-brand-primary/20 bg-[#0b2442]/75 text-brand-accent transition-[transform,background-color] duration-200 group-hover:scale-105 group-hover:bg-[#0b2e55] group-active:scale-95 sm:mb-3 sm:h-11 sm:w-11 xl:mb-4 xl:h-14 xl:w-14 motion-reduce:transition-none">
@@ -192,7 +192,7 @@ export function PuzzleGrid({ tiles, className = '' }: PuzzleGridProps) {
 
   return (
     <div
-      className={`relative isolate mx-auto aspect-square w-full max-w-[440px] xl:aspect-[1290/550] xl:max-w-[1280px] ${className}`}
+      className={`relative isolate mx-auto aspect-square w-full max-w-[440px] xl:aspect-[1294/554] xl:max-w-[1280px] ${className}`}
       role="group"
       aria-label="Dashboard quick access"
     >
@@ -211,7 +211,7 @@ export function PuzzleGrid({ tiles, className = '' }: PuzzleGridProps) {
           hoveredId={hoveredId}
           paths={desktopPaths}
           transforms={desktopTransforms}
-          viewBox="0 0 1290 550"
+          viewBox="0 0 1294 554"
         />
       </div>
       {tiles.map((tile) => (
