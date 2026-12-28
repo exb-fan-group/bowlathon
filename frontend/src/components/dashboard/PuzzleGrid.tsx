@@ -17,7 +17,6 @@ export type PuzzleTileData = {
 
 type PuzzleTileProps = {
   tile: PuzzleTileData
-  hovered: boolean
   onHover: (id: string | null) => void
 }
 
@@ -81,7 +80,7 @@ const tileBounds: Record<PuzzlePosition, string> = {
   'bottom-right': 'left-1/2 top-1/2',
 }
 
-export function PuzzleTile({ tile, hovered, onHover }: PuzzleTileProps) {
+export function PuzzleTile({ tile, onHover }: PuzzleTileProps) {
   const variant = tile.variant ?? 'secondary'
 
   return (
@@ -183,7 +182,6 @@ export function PuzzleGrid({ tiles, className = '' }: PuzzleGridProps) {
         <PuzzleTile
           key={tile.id}
           tile={tile}
-          hovered={hoveredId === tile.id}
           onHover={setHoveredId}
         />
       ))}
