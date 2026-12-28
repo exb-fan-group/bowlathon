@@ -1,4 +1,5 @@
 import { Outlet } from 'react-router'
+import { DashboardNavigation } from './DashboardNavigation.tsx'
 
 /**
  * Shell for authenticated/player-hub screens.
@@ -15,6 +16,7 @@ export function DashboardLayout() {
       <main className="mx-auto w-full max-w-7xl flex-1 px-5 py-6 pb-28 sm:px-8 sm:py-8">
         <Outlet />
       </main>
+      <DashboardNavigation />
     </div>
   )
 }
