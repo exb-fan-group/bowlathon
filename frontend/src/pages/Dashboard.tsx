@@ -12,28 +12,28 @@ const quickAccessItems = [
     description: 'Host a new game.',
     icon: <PlusIcon />,
     variant: 'primary' as const,
-    puzzleOrientation: 'right' as const,
+    puzzleShape: 'top-left' as const,
   },
   {
     title: 'Join Session',
     description: 'Enter a join code.',
     icon: <JoinIcon />,
     variant: 'secondary' as const,
-    puzzleOrientation: 'left' as const,
+    puzzleShape: 'top-right' as const,
   },
   {
     title: 'Crews',
     description: 'Find your crew.',
     icon: <CrewsIcon />,
     variant: 'secondary' as const,
-    puzzleOrientation: 'right' as const,
+    puzzleShape: 'bottom-left' as const,
   },
   {
     title: 'Account',
     description: 'Manage settings.',
     icon: <SettingsIcon />,
     variant: 'secondary' as const,
-    puzzleOrientation: 'left' as const,
+    puzzleShape: 'bottom-right' as const,
   },
 ]
 
@@ -60,7 +60,7 @@ export function Dashboard() {
       </div>
 
       {/* UI-first shortcuts. Wire these to real flows when their routes/API contracts exist. */}
-      <div className="grid grid-cols-2 gap-x-3 gap-y-5 sm:gap-x-6 sm:gap-y-8">
+      <div className="grid grid-cols-2 gap-0">
         {quickAccessItems.map((item) => (
           <QuickAccessCard
             key={item.title}
@@ -68,7 +68,7 @@ export function Dashboard() {
             description={item.description}
             icon={<span className="h-6 w-6">{item.icon}</span>}
             variant={item.variant}
-            puzzleOrientation={item.puzzleOrientation}
+            puzzleShape={item.puzzleShape}
             aria-label={`${item.title}: ${item.description}`}
           />
         ))}
