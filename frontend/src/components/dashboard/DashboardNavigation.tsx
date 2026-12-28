@@ -18,7 +18,7 @@ export function DashboardNavigation() {
   return (
     <nav
       aria-label="Player hub navigation"
-      className="fixed inset-x-0 bottom-4 z-40 mx-auto w-[calc(100%-2rem)] max-w-2xl"
+      className="fixed inset-x-0 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-40 mx-auto w-[calc(100%-2rem)] max-w-2xl"
     >
       <ul className="grid grid-cols-4 gap-1 rounded-2xl border border-border-default bg-page-secondary/95 p-2 shadow-[0_12px_40px_rgba(0,0,0,0.4)] backdrop-blur-xl sm:gap-2 sm:rounded-3xl sm:p-3">
         {navigationItems.map(({ label, to, Icon, available, end }) => (
