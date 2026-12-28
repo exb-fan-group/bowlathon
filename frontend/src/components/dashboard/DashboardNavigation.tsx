@@ -18,7 +18,7 @@ export function DashboardNavigation() {
   return (
     <nav
       aria-label="Player hub navigation"
-      className="fixed inset-x-0 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-40 mx-auto w-[calc(100%-2rem)] max-w-2xl lg:max-w-3xl"
+      className="fixed inset-x-0 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-40 mx-auto w-[calc(100%-2rem)] max-w-2xl xl:max-w-3xl"
     >
       <ul className="grid grid-cols-4 gap-1 rounded-2xl border border-border-default bg-page-secondary/95 p-2 shadow-[0_12px_40px_rgba(0,0,0,0.4)] backdrop-blur-xl sm:gap-2 sm:rounded-3xl sm:p-3">
         {navigationItems.map(({ label, to, Icon, available, end }) => (
@@ -29,7 +29,7 @@ export function DashboardNavigation() {
                 end={end}
                 className={({ isActive }) =>
                   [
-                    'flex min-h-[4.5rem] flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-center transition-[background-color,border-color,color,transform] duration-200 motion-reduce:transition-none sm:min-h-20 sm:gap-2 sm:rounded-2xl lg:min-h-24 lg:gap-2.5',
+                    'flex min-h-[4.5rem] flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-center transition-[background-color,border-color,color,transform] duration-200 motion-reduce:transition-none sm:min-h-20 sm:gap-2 sm:rounded-2xl xl:min-h-24 xl:gap-2.5',
                     'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus',
                     isActive
                       ? 'border border-brand-accent bg-brand-primary/45 text-text-heading shadow-[0_0_18px_rgba(117,184,255,0.12)]'
@@ -37,8 +37,8 @@ export function DashboardNavigation() {
                   ].join(' ')
                 }
               >
-                <Icon className="h-6 w-6 shrink-0 sm:h-7 sm:w-7 lg:h-8 lg:w-8" />
-                <span className="text-xs font-semibold leading-tight sm:text-sm lg:text-base">{label}</span>
+                <Icon className="h-6 w-6 shrink-0 sm:h-7 sm:w-7 xl:h-8 xl:w-8" />
+                <span className="text-xs font-semibold leading-tight sm:text-sm xl:text-base">{label}</span>
               </NavLink>
             ) : (
               <button
