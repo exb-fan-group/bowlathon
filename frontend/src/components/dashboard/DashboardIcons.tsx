@@ -10,6 +10,7 @@ const iconProps: IconProps = {
   strokeLinecap: 'round',
   strokeLinejoin: 'round',
   'aria-hidden': true,
+  className: 'h-full w-full',
 }
 
 export function PlusIcon() {
