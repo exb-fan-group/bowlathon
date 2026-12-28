@@ -1,1 +1,96 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Tomorrow:wght@600;700&display=swap');
 @import 'tailwindcss';
+
+@theme {
+  /* Brand */
+  --color-brand-primary: #2460bb;
+  --color-brand-primary-hover: #276fd0;
+  --color-brand-accent: #8ec6ff;
+
+  /* Page backgrounds */
+  --color-page: #070b14;
+  --color-page-secondary: #0a1426;
+
+  /* Component surfaces. Flat on purpose: only headings use a gradient. */
+  --color-panel: #0f1a2f;
+  --color-surface: #101d32;
+  --color-surface-raised: #142239;
+  --color-surface-hover: #1b2d47;
+
+  /* Typography */
+  --color-text-heading: #f0f6ff;
+  --color-text-body: #c1cde0;
+  --color-text-muted: #abbfdb;
+
+  /* Borders */
+  --color-border-subtle: #294063;
+  --color-border-default: #335881;
+  --color-border-control: #4a79ad;
+  --color-border-strong: #4a8df0;
+  --color-border-focus: #75b8ff;
+
+  /* Buttons and inputs */
+  --radius-control: 0.625rem;
+
+  /* Typography */
+  --font-display: 'Tomorrow', system-ui, sans-serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+}
+
+/* Heading text gradients from Figma. The padding stops descenders from being clipped. */
+@utility heading-gradient {
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+  background-image: linear-gradient(to bottom, #f5faff, #92c6fe);
+  background-clip: text;
+  color: transparent;
+
+  @media (forced-colors: active) {
+    color: CanvasText;
+  }
+}
+
+@utility heading-gradient-accent {
+  background-image: linear-gradient(to right, #9cdfff, #588dff);
+}
+
+/* Fonts can be changed here */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-width: 320px;
+    min-height: 100vh;
+    font-family: var(--font-sans);
+    color: var(--color-text-body);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    color: var(--color-text-heading);
+    font-weight: 700;
+  }
+
+  button,
+  a,
+  input {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible {
+    outline: 2px solid var(--color-border-focus);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    color: var(--color-text-heading);
+    background-color: var(--color-brand-primary);
+  }
+}

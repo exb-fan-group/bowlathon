@@ -20,7 +20,7 @@ describe('sign-up', () => {
   it('signs up, then shows the new user on home', async () => {
     const fetch = stubFetch(notLoggedIn, { status: 201, body: ana })
     const { user } = await fillIn('/signup', 'Ana', 'password1')
-    await user.click(screen.getByRole('button', { name: 'Sign up' }))
+    await user.click(screen.getByRole('button', { name: 'Create account' }))
     expect(await screen.findByText('Ana')).toBeTruthy()
     expect(fetch.mock.calls[1]?.[0]).toBe('/api/auth/signup')
     expect(JSON.parse(fetch.mock.calls[1]?.[1]?.body as string)).toEqual({
@@ -34,7 +34,7 @@ describe('sign-up', () => {
     const { user } = await fillIn('/signup', 'Ana', 'password1')
     await user.click(screen.getByLabelText('Show password'))
     expect(field('Password').type).toBe('text')
-    await user.click(screen.getByRole('button', { name: 'Sign up' }))
+    await user.click(screen.getByRole('button', { name: 'Create account' }))
     expect(await screen.findByText('Ana')).toBeTruthy()
     expect(JSON.parse(fetch.mock.calls[1]?.[1]?.body as string)).toEqual({
       username: 'Ana',
@@ -45,7 +45,7 @@ describe('sign-up', () => {
   it('checks the details before sending them', async () => {
     const fetch = stubFetch(notLoggedIn)
     const { user } = await fillIn('/signup', 'a!', 'short')
-    await user.click(screen.getByRole('button', { name: 'Sign up' }))
+    await user.click(screen.getByRole('button', { name: 'Create account' }))
     expect(field('Username').getAttribute('aria-invalid')).toBe('true')
     expect(screen.getByText('Password must be at least 8 characters')).toBeTruthy()
     expect(document.activeElement).toBe(field('Username'))
@@ -55,7 +55,7 @@ describe('sign-up', () => {
   it('shows a taken username under the field and keeps what was typed', async () => {
     stubFetch(notLoggedIn, error(409, 'USERNAME_TAKEN', 'That username is taken'))
     const { user } = await fillIn('/signup', 'Ana', 'password1')
-    await user.click(screen.getByRole('button', { name: 'Sign up' }))
+    await user.click(screen.getByRole('button', { name: 'Create account' }))
     expect(await screen.findByText('That username is taken')).toBeTruthy()
     expect(field('Username').getAttribute('aria-invalid')).toBe('true')
     expect(field('Username').value).toBe('Ana')
